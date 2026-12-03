@@ -23,8 +23,8 @@ $('note-date').addEventListener('change',update);
 function closeWriting(){if(current()){update();if(!persist())return;}$('writing').close();selected=null;renderWorld();}
 $('close-writing').addEventListener('click',closeWriting);$('writing').addEventListener('cancel',event=>{event.preventDefault();closeWriting();});$('close-album').addEventListener('click',()=>{$('album').close();});
 function download(text,name,type){const url=URL.createObjectURL(new Blob([text],{type}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);}
-$('export-note').addEventListener('click',()=>{if(!$('writing').open||!current())return;update();persist();const e=current();download(`# ${e.title||'无标题'}\n\n${e.date}\n\n${e.content}`,`拾光-${e.date}.md`,'text/markdown;charset=utf-8');});
-$('backup').addEventListener('click',()=>{if($('writing').open&&current()){update();persist();}download(makeBackup(entries),`拾光小宇宙-${localDate()}.json`,'application/json');message('备份已下载。这个小宇宙也值得被好好保管。');});
+$('export-note').addEventListener('click',()=>{if(!$('writing').open||!current())return;update();persist();const e=current();download(`# ${e.title||'无标题'}\n\n${e.date}\n\n${e.content}`,`Pocket-Planet-${e.date}.md`,'text/markdown;charset=utf-8');});
+$('backup').addEventListener('click',()=>{if($('writing').open&&current()){update();persist();}download(makeBackup(entries),`Pocket-Planet-backup-${localDate()}.json`,'application/json');message('备份已下载。这个小宇宙也值得被好好保管。');});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&$('writing').open&&current()){update();persist();}});window.addEventListener('pagehide',()=>{if($('writing').open&&current()){update();persist();}});
 window.addEventListener('storage',event=>{if(event.key===STORAGE_KEY){readOnly=true;clearTimeout(timer);$('save-status').textContent='其他标签页已更新，请先导出当前页再刷新';message('另一个标签页更新了手记，当前页面已暂停写入，请先导出备份。');}});
 renderWorld();

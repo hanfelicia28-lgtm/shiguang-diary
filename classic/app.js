@@ -78,8 +78,8 @@ $('back-list').addEventListener('click',()=>{save();document.body.classList.remo
 $('export-entry').addEventListener('click',()=>{const e=current();if(!e)return;save();const title=e.title.trim()||'无标题手记';download(`# ${title}\n\n${e.date} · ${e.type==='diary'?'日记':'随手记'} ${MOODS[e.mood]||''}\n\n${e.content}\n\n${e.tags.map(t=>'#'+t).join(' ')}\n`,`${e.date}-${title.replace(/[<>:"/\\|?*\x00-\x1f]/g,'_').slice(0,60)}.md`,'text/markdown;charset=utf-8');});
 $('backup-open').addEventListener('click',()=>{$('backup-dialog').showModal();});$('backup-close').addEventListener('click',()=>{$('backup-dialog').close();});
 $('export-all').addEventListener('click',()=>{
-  if(storageBroken){try{download(localStorage.getItem(STORAGE_KEY)||'[]',`拾光-原始数据-${localDate()}.json`);toast('已导出原始数据，可保留用于恢复。');}catch{toast('浏览器不允许访问存储，无法读取原始数据。');}return;}
-  save();download(makeBackup(entries),`拾光日记-备份-${localDate()}.json`);toast('备份已下载，请妥善保管。');
+  if(storageBroken){try{download(localStorage.getItem(STORAGE_KEY)||'[]',`Pocket-Planet-raw-${localDate()}.json`);toast('已导出原始数据，可保留用于恢复。');}catch{toast('浏览器不允许访问存储，无法读取原始数据。');}return;}
+  save();download(makeBackup(entries),`Pocket-Planet-backup-${localDate()}.json`);toast('备份已下载，请妥善保管。');
 });
 $('import-file').addEventListener('change',async event=>{
   const file=event.target.files[0];if(!file)return;

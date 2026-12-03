@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#245c4d">
-  <meta name="description" content="拾光日记，一个安静的中文日记本。记录日常、整理思绪，让每一天都有迹可循。">
-  <title>拾光 · 手记与备份</title>
-  <link rel="icon" href="./icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css">
+  <meta name="description" content="Pocket Planet，一个安静的中文日记本。记录日常、整理思绪，让每一天都有迹可循。">
+  <title>Pocket Planet · 手记与备份</title>
+  <link rel="icon" href="../icon.svg?v=pocket-planet-20261203" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css?v=pocket-planet-20261203">
 </head>
 <body>
   <aside class="sidebar">
-    <a class="brand" href="../"><span class="brand-icon">拾</span><span>拾光<small>返回拼贴小宇宙 ↗</small></span></a>
+    <a class="brand" href="../"><img class="brand-icon" src="../icon.svg?v=pocket-planet-20261203" alt=""><span>Pocket<br>Planet<small>返回小星球 ↗</small></span></a>
     <button id="new-entry" class="primary"><span>＋</span> 写一篇新的</button>
     <div class="nav-label">我的手记</div>
     <nav aria-label="手记分类">
@@ -53,11 +53,11 @@
         </div>
       </section>
     </section>
-    <footer class="page-footer">拾光 SHIGUANG <span>记录，是另一种珍惜。</span></footer>
+    <footer class="page-footer">POCKET PLANET <span>记录，是另一种珍惜。</span></footer>
   </main>
   <dialog id="backup-dialog" aria-labelledby="backup-title"><div class="dialog-head"><h2 id="backup-title">留住你的文字</h2><button id="backup-close" aria-label="关闭">×</button></div><p>日记仅保存在当前浏览器中，不会自动跨设备同步。清除浏览器数据会丢失手记，请定期下载备份。</p><div class="backup-card"><h3>完整备份</h3><p>包含全部手记和回收站。JSON 文件可在其他设备导入。</p><button id="export-all" class="primary">↓ 下载全部备份</button></div><div class="backup-card"><h3>从备份恢复</h3><p>合并导入，不清空现有手记。同一篇手记保留修改时间较新的版本。备份为明文文件，请妥善保管。</p><label class="file-label">↑ 选择 JSON 备份<input id="import-file" type="file" accept="application/json,.json"></label></div><p class="small">本工具不提供密码锁或加密功能。请在可信设备上使用。</p></dialog>
   <div id="toast" class="toast" role="status" hidden></div>
   <div id="storage-error" class="storage-error" role="alert" hidden></div>
-  <script type="module" src="./app.js"></script>
+  <script type="module" src="./app.js?v=pocket-planet-20261203"></script>
 </body>
 </html>
