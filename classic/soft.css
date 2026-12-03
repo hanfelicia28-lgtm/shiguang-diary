@@ -1,0 +1,43 @@
+:root {
+  --bg:#faf5ef; --surface:#fffaf0; --side:#eee3ed; --text:#604961;
+  --muted:#8b7188; --line:#e0ccd9; --green:#82618c; --tint:#eee0ee;
+  --paper:#fff8e9; --shadow:0 8px 35px #7250760d;
+  --round-font:"YouYuan","Yuanti SC","Hiragino Maru Gothic ProN","PingFang SC","Microsoft YaHei",sans-serif;
+}
+body { font-family:var(--round-font); }
+.sidebar { border-color:#d9c3d7; }
+.brand { color:#705274; }
+.primary { border-radius:16px; box-shadow:0 3px 0 #684b7355; }
+.primary:hover { background:#94729e; }
+.nav-item { color:#806481; border-radius:15px; }
+.sidebar-bottom button { color:var(--muted); border-radius:12px; }
+.sidebar-note p,.page-footer span { font-family:var(--round-font); }
+.sidebar-note>span { color:#bc9fb9; }
+.little-line { background:#bc9fb9; }
+.welcome h1,.empty-editor h2,.dialog-head h2 { font-family:var(--round-font); font-weight:normal; }
+.welcome .eyebrow { color:#a17899; }
+.date-stamp { border-radius:16px; background:#f2e5ed; }
+.workspace { border-radius:26px; }
+.entry-card { border-radius:18px; }
+.entry-card.active { border-color:#c8a9c7; }
+.search { border-radius:14px; }
+.editor-toolbar button,.mood-row button { border-radius:14px; }
+.title-input { font-family:var(--round-font); font-weight:normal; border-radius:8px; }
+.editor-paper textarea { font:16px/2.2 var(--round-font); border-radius:10px; }
+.entry-meta select,.file-label { border-radius:12px; }
+.empty-illustration { color:#aa80a4; }
+dialog { border-radius:26px; background:var(--surface); box-shadow:0 20px 80px #37233e44; }
+dialog::backdrop { background:#21152fbb; backdrop-filter:blur(7px); }
+.backup-card { border-radius:18px; }
+.dialog-head button { border-radius:50%; }
+.toast { border-radius:20px; }
+body.dark {
+  --bg:#201a2c; --surface:#2d2439; --side:#281f32; --text:#eee0eb;
+  --muted:#bda5be; --line:#4e3c57; --green:#ab87b5; --tint:#493552; --paper:#30263b;
+}
+.dark .primary { background:#80608c; }
+.dark .nav-item.active,.dark .entry-meta select { color:#f0d8ef; }
+.dark .date-stamp { background:#43314c; }
+.dark .brand { color:#e8c9e9; }
+.dark .sidebar { border-color:var(--line); }
+@media(max-width:850px) { .workspace { border-radius:21px; } }

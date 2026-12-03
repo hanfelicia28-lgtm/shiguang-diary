@@ -8,6 +8,8 @@ Pocket Planet 是一个可以探索的中文日记小星球，无需注册。打
 
 - 星空拼贴首页、物件入口、回忆纸页与三个小彩蛋。
 - 日记编辑、日期、全文搜索、本地自动保存、单篇 Markdown 与全部 JSON 导出。
+- 圆润纸页内窗、奶油／淡粉／浅紫纸色、圆体／小楷字体切换，外观偏好保存在当前浏览器。字体使用系统可用字体，不同设备可能显示不同。
+- 三种新页模板：平凡的一天、收集一点开心、给未来的自己；选择模板会新建手记，不覆盖原文。
 - [手记与备份](https://hanfelicia28-lgtm.github.io/shiguang-diary/classic/index.html)保留完整的分类、心情、标签、置顶、回收站、恢复及备份合并导入。
 - 首页与手记管理共用原有浏览器存储，升级后无需迁移；回收站内容继续保留。
 - 手机布局、键盘操作、可关闭的弹窗和减少动态效果的系统偏好。
@@ -41,7 +43,7 @@ npm test
 
 在仓库 Settings → Pages 中，选择 Deploy from a branch，分支为 main，目录为 / (root)。页面使用相对路径，无构建步骤。
 
-首页主程序为 index.html、world.css、world.js、model.js 和 assets/。classic/ 保存手记管理界面，两个界面都使用 shiguang.entries.v1 存储键。
+首页主程序为 index.html、world.css、interiors.css、world.js、model.js 和 assets/。classic/ 保存手记管理界面，两个界面都使用 shiguang.entries.v1 存储键。
 
 server.mjs 仅用于本地预览。设计试作目录、截图及本地生成脚本不发布。
 
