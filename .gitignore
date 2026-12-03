@@ -4,3 +4,7 @@ Thumbs.db
 *.log
 coverage/
 test-results/
+design-preview/
+collage-world/
+build-design-preview.mjs
+build-collage-world.mjs

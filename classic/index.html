@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#245c4d">
+  <meta name="description" content="拾光日记，一个安静的中文日记本。记录日常、整理思绪，让每一天都有迹可循。">
+  <title>拾光 · 手记与备份</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="../"><span class="brand-icon">拾</span><span>拾光<small>返回拼贴小宇宙 ↗</small></span></a>
+    <button id="new-entry" class="primary"><span>＋</span> 写一篇新的</button>
+    <div class="nav-label">我的手记</div>
+    <nav aria-label="手记分类">
+      <button class="nav-item active" data-filter="all"><span>▤</span> 全部手记 <b id="count-all">0</b></button>
+      <button class="nav-item" data-filter="diary"><span>◷</span> 日记 <b id="count-diary">0</b></button>
+      <button class="nav-item" data-filter="note"><span>✎</span> 随手记 <b id="count-note">0</b></button>
+      <button class="nav-item" data-filter="pinned"><span>☆</span> 已置顶 <b id="count-pinned">0</b></button>
+      <button class="nav-item" data-filter="trash"><span>♧</span> 回收站 <b id="count-trash">0</b></button>
+    </nav>
+    <div class="sidebar-note"><span>“</span><p>把平凡的日子，<br>写成值得回望的光。</p><div class="little-line"></div></div>
+    <div class="sidebar-bottom">
+      <button id="backup-open">↗ 数据与备份</button>
+      <button id="theme-toggle" aria-label="切换深色模式">☾ 深色模式</button>
+      <p><i></i> 只保存在此浏览器 · 不上传日记</p>
+    </div>
+  </aside>
+  <main>
+    <header class="topbar"><span>给自己留一点空间</span><div><span id="today"></span><button id="focus-toggle" title="专注模式" aria-pressed="false">⛶ <span>专注</span></button></div></header>
+    <section class="welcome"><div><div class="eyebrow">YOUR DAYS, IN WORDS</div><h1>日子很长，慢慢记。</h1><p>一些心情，一点灵感，和那些不想忘记的小事。</p></div><div class="date-stamp"><strong id="day-number"></strong><span id="month-label"></span></div></section>
+    <section class="workspace">
+      <section class="entry-panel" aria-label="手记列表">
+        <div class="list-heading"><h2 id="list-title">全部手记</h2><span id="list-count"></span></div>
+        <div class="search"><span>⌕</span><input id="search" type="search" placeholder="搜索标题、正文或标签" aria-label="搜索手记"><kbd>/</kbd></div>
+        <div class="list-controls"><span id="result-label">每一页，都是生活</span><select id="sort" aria-label="排序方式"><option value="updated">最近修改</option><option value="date">日记日期</option><option value="oldest">最早创建</option></select></div>
+        <div id="entries" class="entries"></div>
+      </section>
+      <section class="editor-panel" aria-label="手记编辑器">
+        <div id="empty-editor" class="empty-editor"><div class="empty-illustration">✎</div><div class="eyebrow">A BLANK PAGE, A NEW BEGINNING</div><h2>今天，有什么想记下来的？</h2><p>不必字斟句酌，也不必特别精彩。<br>从此刻的一个念头开始就好。</p><button id="empty-new" class="primary">写下第一篇 ＋</button></div>
+        <div id="editor" hidden>
+          <div class="editor-toolbar"><button id="back-list" class="mobile-only">‹ 返回列表</button><span id="save-status" role="status">已保存到此浏览器</span><div><button id="pin-entry" title="置顶手记">☆ 置顶</button><button id="export-entry" title="导出当前手记">↓ 导出</button><button id="delete-entry" title="移入回收站">移入回收站</button><button id="restore-entry" hidden>恢复手记</button></div></div>
+          <div class="editor-paper">
+            <div class="entry-meta"><label><span class="sr-only">手记类型</span><select id="entry-type"><option value="diary">日记</option><option value="note">随手记</option></select></label><span>·</span><label><span class="sr-only">日记日期</span><input id="entry-date" type="date" required></label></div>
+            <input id="entry-title" class="title-input" aria-label="手记标题" placeholder="给今天起个名字…" maxlength="160">
+            <div class="mood-row"><span>此刻心情</span><div id="moods" role="group" aria-label="心情"><button data-mood="happy" title="开心" aria-label="开心" aria-pressed="false">☀️</button><button data-mood="calm" title="平静" aria-label="平静" aria-pressed="false">🍃</button><button data-mood="inspired" title="灵感" aria-label="灵感" aria-pressed="false">✨</button><button data-mood="tired" title="疲惫" aria-label="疲惫" aria-pressed="false">🌙</button><button data-mood="sad" title="低落" aria-label="低落" aria-pressed="false">🌧️</button></div></div>
+            <textarea id="entry-content" aria-label="手记正文" placeholder="此刻的你，正在想些什么？&#10;&#10;让文字慢慢流淌…" spellcheck="false"></textarea>
+            <label class="tags-field"><span>＃</span><input id="entry-tags" aria-label="标签" placeholder="添加标签，用逗号分隔" maxlength="300"></label>
+          </div>
+          <footer class="editor-footer"><span id="word-count">0 字</span><span>每一个小小的今天，都值得被记住。</span><span id="updated-at"></span></footer>
+        </div>
+      </section>
+    </section>
+    <footer class="page-footer">拾光 SHIGUANG <span>记录，是另一种珍惜。</span></footer>
+  </main>
+  <dialog id="backup-dialog" aria-labelledby="backup-title"><div class="dialog-head"><h2 id="backup-title">留住你的文字</h2><button id="backup-close" aria-label="关闭">×</button></div><p>日记仅保存在当前浏览器中，不会自动跨设备同步。清除浏览器数据会丢失手记，请定期下载备份。</p><div class="backup-card"><h3>完整备份</h3><p>包含全部手记和回收站。JSON 文件可在其他设备导入。</p><button id="export-all" class="primary">↓ 下载全部备份</button></div><div class="backup-card"><h3>从备份恢复</h3><p>合并导入，不清空现有手记。同一篇手记保留修改时间较新的版本。备份为明文文件，请妥善保管。</p><label class="file-label">↑ 选择 JSON 备份<input id="import-file" type="file" accept="application/json,.json"></label></div><p class="small">本工具不提供密码锁或加密功能。请在可信设备上使用。</p></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <div id="storage-error" class="storage-error" role="alert" hidden></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
