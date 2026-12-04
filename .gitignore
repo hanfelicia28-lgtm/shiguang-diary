@@ -8,3 +8,11 @@ design-preview/
 collage-world/
 build-design-preview.mjs
 build-collage-world.mjs
+
+# Database secrets and personal exports must stay out of GitHub.
+.env
+.env.*
+!.env.example
+*.private.json
+database/private/
+database/.test-runtime/

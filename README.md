@@ -4,6 +4,12 @@ Pocket Planet 是一个可以探索的中文日记小星球，无需注册。打
 
 **在线使用：** https://hanfelicia28-lgtm.github.io/shiguang-diary/
 
+## 数据库设计（待接入）
+
+[数据库目录](database/README.md)提供 Supabase PostgreSQL 建表脚本、账号隔离权限、日记／书影／评论／公开展览的数据模型、旧备份转换和可运行测试。设计说明有 [Markdown](database/design.md) 与 [HTML](database/design.html) 两个版本。
+
+数据库代码已准备好；尚未创建云数据库或接入网站登录与同步，当前网站仍按下面说明在浏览器本地保存。GitHub 只托管数据库结构与代码，不存放私人正文。
+
 ## 功能
 
 - 星空拼贴首页、物件入口、回忆纸页与三个小彩蛋。
