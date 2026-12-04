@@ -36,3 +36,16 @@ export function saveCollection(storage, items) {
 export function collectionBackup(items) {
   return JSON.stringify({ app: 'pocket-planet-collections', version: 1, exportedAt: new Date().toISOString(), items: validateCollection(items) }, null, 2);
 }
+export function parseCollectionBackup(text) {
+  const data = JSON.parse(text);
+  if (data?.app !== 'pocket-planet-collections' || data.version !== 1) throw new Error('请选择 Pocket Planet 导出的收藏备份。');
+  return validateCollection(data.items);
+}
+export function mergeCollections(current, incoming) {
+  const merged = new Map(validateCollection(current).map(item => [item.id, item]));
+  for (const item of validateCollection(incoming)) {
+    const existing = merged.get(item.id);
+    if (!existing || Date.parse(item.updatedAt) > Date.parse(existing.updatedAt)) merged.set(item.id, item);
+  }
+  return validateCollection([...merged.values()]);
+}
