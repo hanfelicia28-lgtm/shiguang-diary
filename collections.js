@@ -1,14 +1,14 @@
 import { COLLECTIONS_KEY, loadCollection, saveCollection, collectionBackup } from './collections-model.js';
 const $ = id => document.getElementById(id);
 const rooms = {
-  film: { title: '我的电影展', wordmark: 'Little Cinema', eyebrow: 'A PERSONAL PICTURE HOUSE',
+  film: { title: '私人放映室', wordmark: 'Little Cinema', eyebrow: 'A PERSONAL PICTURE HOUSE',
     description: '一些散场以后，还想留在心里的故事。', empty: '第一张电影票，留给你的心头好。',
     creator: '导演', decoration: '✷', states: { wish: '想看', done: '看过', favorite: '最爱' } },
-  book: { title: '我的床头书架', wordmark: 'Bedside Library', eyebrow: 'ONE MORE CHAPTER, PLEASE',
+  book: { title: '夜晚的小书房', wordmark: 'Bedside Library', eyebrow: 'ONE MORE CHAPTER, PLEASE',
     description: '读过的、想读的，还有舍不得合上的。', empty: '第一格书架，等一本你喜欢的书。',
     creator: '作者', decoration: '♡', states: { wish: '想读', reading: '在读', done: '读过', favorite: '最爱' } }
 };
-let kind = 'film', items = [], blocked = false;
+let kind = 'film', items = [], blocked = false, viewing = null;
 try { items = loadCollection(localStorage); } catch {
   blocked = true;
   $('collection-error').hidden = false;
@@ -23,23 +23,28 @@ function openRoom(nextKind) {
   $('collection-eyebrow').textContent = room.eyebrow;
   $('collection-description').textContent = room.description;
   $('collection-decoration').textContent = room.decoration;
+  $('collection-management').open = false;
   render();
   $('collection-dialog').showModal();
+  document.querySelector('.collection-room').scrollTo({top:0,behavior:'instant'});
 }
 function render() {
   const list = items.filter(item => item.kind === kind).sort((a, b) =>
     Number(b.state === 'favorite') - Number(a.state === 'favorite') || b.updatedAt.localeCompare(a.updatedAt));
   $('collection-count').textContent = list.length ? `收好了 ${list.length} ${kind === 'film' ? '部电影' : '本书'}` : '你的展览，从这里开始';
   $('add-collection').disabled = blocked;
+  renderScene(list);
   const wall = $('collection-wall'); wall.replaceChildren();
   if (!list.length) {
-    const invitation = document.createElement('button');
-    invitation.className = 'collection-empty'; invitation.disabled = blocked;
-    const drawing = document.createElement('span'); drawing.className = 'empty-exhibition-art';
-    drawing.textContent = kind === 'film' ? '✷' : 'Aa'; drawing.setAttribute('aria-hidden', 'true');
-    const title = document.createElement('b'); title.textContent = rooms[kind].empty;
-    const text = document.createElement('span'); text.textContent = '＋ 收进第一份喜欢';
-    invitation.append(drawing, title, text); invitation.addEventListener('click', () => openEditor()); wall.append(invitation);
+    const empty = document.createElement('div'); empty.className = 'scene-empty-shelf';
+    for (let i=0;i<3;i++) {
+      const placeholder=document.createElement('div');placeholder.className='scene-empty-frame';
+      const symbol=document.createElement('span');symbol.textContent=kind==='film'?['☾','✷','♡'][i]:['a','b','c'][i];symbol.setAttribute('aria-hidden','true');
+      const caption=document.createElement('small');caption.textContent=kind==='film'?'A STORY WILL LIVE HERE':'A PLACE FOR A BOOK';
+      placeholder.append(symbol,caption);empty.append(placeholder);
+    }
+    const note=document.createElement('p');note.textContent=kind==='film'?'海报墙留好了，等你的第一部电影。':'书架留好了，等你带一本书来。';
+    empty.append(note);wall.append(empty);
   }
   for (const item of list) {
     const card = document.createElement('button'); card.className = 'collection-card';
@@ -55,8 +60,8 @@ function render() {
     const name = document.createElement('b'); name.textContent = item.name;
     const meta = document.createElement('span'); meta.className = 'collection-meta'; meta.textContent = [item.creator, item.year].filter(Boolean).join(' · ');
     const note = document.createElement('span'); note.className = 'collection-card-note'; note.textContent = item.note || '留一点感受，给以后再看的自己。';
-    const action = document.createElement('span'); action.className = 'collection-edit'; action.textContent = '翻开／编辑 ↗';
-    card.append(art, state, name, meta, note, action); card.addEventListener('click', () => openEditor(item)); wall.append(card);
+    const action = document.createElement('span'); action.className = 'collection-edit'; action.textContent = '翻开这段故事 ↗';
+    card.append(art, state, name, meta, note, action); card.addEventListener('click', () => openView(item)); wall.append(card);
   }
 }
 function openEditor(item) {
@@ -89,6 +94,7 @@ $('collection-form').addEventListener('submit', event => {
     return;
   }
   render(); $('collection-editor').close();
+  if ($('collection-view').open) openView(item);
 });
 for (const button of document.querySelectorAll('[data-collection]')) button.addEventListener('click', () => openRoom(button.dataset.collection));
 $('add-collection').addEventListener('click', () => openEditor());
@@ -110,3 +116,46 @@ window.addEventListener('storage', event => {
   $('collection-error').hidden = false;
   $('collection-error').textContent = '其他标签页已更新收藏，请先保留当前填写的文字，再刷新继续。';
 });
+
+function renderScene(list) {
+  const film=kind==='film';
+  $('feature-label').textContent=film?'TONIGHT AT POCKET CINEMA':'A QUIET CORNER OF THE UNIVERSE';
+  $('feature-script').textContent=film?'a little escape.':'one more chapter.';
+  $('feature-note').textContent=film?'灯暗下来，故事就开始了。':'夜已经深了，再读一页吧。';
+  $('exhibition-label').textContent=film?'THE POSTER WALL':'ON THE LITTLE SHELF';
+  $('exhibition-heading').textContent=film?'留在心里的电影':'舍不得合上的故事';
+  $('scene-footnote').textContent=film?'THE END IS JUST ANOTHER BEGINNING.':'SOME STORIES STAY LONG AFTER THE LAST PAGE.';
+  $('browse-collection').textContent=film?'去海报墙看看 ↓':'去书架上找找 ↓';
+  const art=$('feature-art');art.replaceChildren();
+  if(list.length) {
+    const button=document.createElement('button');button.className='featured-story';button.setAttribute('aria-label','翻开'+list[0].name);
+    const label=document.createElement('span');label.textContent=list[0].name;button.append(label);
+    if(list[0].cover){const img=document.createElement('img');img.src=list[0].cover;img.alt='';img.referrerPolicy='no-referrer';img.addEventListener('error',()=>img.remove());button.prepend(img);}
+    button.addEventListener('click',()=>openView(list[0]));art.append(button);art.removeAttribute('aria-hidden');
+  } else {
+    art.setAttribute('aria-hidden','true');
+    const shape=document.createElement('span');shape.className='feature-shape';shape.textContent=film?'☾':'Aa';art.append(shape);
+    const star=document.createElement('i');star.textContent='✷';art.append(star);
+  }
+}
+function openView(item) {
+  viewing=item;
+  $('collection-view-wordmark').textContent=kind==='film'?'after the credits.':'between the pages.';
+  $('collection-view-name').textContent=item.name;
+  $('collection-view-meta').textContent=[item.creator,item.year].filter(Boolean).join(' · ');
+  $('collection-view-state').textContent=rooms[kind].states[item.state];
+  $('collection-view-note').textContent=item.note||'这里留着一页空白，等某一天，有话想说。';
+  const cover=$('collection-view-cover');cover.replaceChildren();
+  const title=document.createElement('span');title.textContent=item.name;cover.append(title);
+  if(item.cover){const img=document.createElement('img');img.src=item.cover;img.alt=item.name+'封面';img.referrerPolicy='no-referrer';img.addEventListener('error',()=>img.remove());cover.append(img);}
+  $('edit-collection-item').hidden=!$('collection-management').open||blocked;
+  if(!$('collection-view').open)$('collection-view').showModal();
+}
+$('collection-management').addEventListener('toggle',()=>{
+  $('collection-dialog').classList.toggle('is-managing',$('collection-management').open);
+  $('edit-collection-item').hidden=!$('collection-management').open||blocked;
+});
+$('edit-collection-item').addEventListener('click',()=>{if(viewing)openEditor(viewing);});
+$('close-collection-view').addEventListener('click',()=>$('collection-view').close());
+$('browse-collection').addEventListener('click',event=>{event.preventDefault();$('collection-wall').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});});
+$('collection-dialog').addEventListener('close',()=>{$('collection-management').open=false;});
