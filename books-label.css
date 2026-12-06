@@ -1,0 +1,77 @@
+.books-label img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.stage .home-books-label {
+  width: clamp(118px, 11vw, 149px);
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  background: #fcf8de;
+  border-radius: 2px;
+  box-shadow: 4px 6px 0 #09071160;
+}
+
+.stage .home-books-label:hover { translate: 0 -4px; }
+
+.stage .books-object.home-books-label {
+  top: 432px;
+  right: 3%;
+  width: clamp(107px, 9vw, 133px);
+}
+
+.stage .books-ticket.home-books-label {
+  position: absolute;
+  left: 51%;
+  top: 632px;
+  transform: rotate(-8deg);
+}
+
+.library-books-label {
+  position: relative;
+  container-type: inline-size;
+  width: min(100%, 13rem);
+  margin-inline: auto;
+  border-radius: 2px;
+  box-shadow: 2px 5px 11px #5544553b;
+}
+
+.library-books-label h1,
+.library-books-label:not(.show-book-count) p {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.library-books-label p {
+  position: absolute;
+  inset: 40.2% auto auto 50%;
+  translate: -50% -50%;
+  min-width: 23%;
+  min-height: 4.6%;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 35%;
+  background: #fcf8de;
+  box-shadow: 0 0 4px 3px #fcf8de;
+  color: #523f51;
+  font: 400 4.7cqw/1.2 "Songti SC", SimSun, serif;
+  white-space: nowrap;
+}
+
+@media (max-width: 53rem) {
+  .library-books-label { width: min(100%, 10.5rem); }
+}
+
+@media (max-width: 700px) {
+  .stage .home-books-label { width: min(32vw, 122px); }
+  .stage .books-object.home-books-label { top: 1020px; right: 8%; width: min(32vw, 122px); }
+  .stage .books-ticket.home-books-label { inset: 749px 8% auto auto; }
+}

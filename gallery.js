@@ -54,8 +54,10 @@ function renderBooks(items) {
   const shelf = $('bookshelf');
   const count = $('book-count');
   count.textContent = `${items.length} 本书`;
-  count.hidden = items.length === 0;
-  $('bookshelf-hint').hidden = count.hidden;
+  count.hidden = false;
+  const label = count.parentElement;
+  label.classList.toggle('show-book-count', String(items.length) !== label.dataset.printedCount);
+  $('bookshelf-hint').hidden = items.length === 0;
   if (!items.length) {
     shelf.replaceChildren(text('p', '这里还没有展出的书。', 'library-empty'));
     return;
