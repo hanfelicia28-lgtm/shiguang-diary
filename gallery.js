@@ -150,7 +150,7 @@ function applyBookBinding(target, color) {
 
 function openStory(item, demo = false) {
   const book = kind === 'book';
-  $('story-label').textContent = book ? '阅读记录' : 'after the credits.';
+  $('story-label').textContent = book ? '阅读记录' : '观影记录';
   $('story-title').textContent = item.name;
   $('story-meta').textContent = [item.creator, item.year, item.watched && '观看于 ' + item.watched,
     item.score != null && item.score + ' / 10'].filter(Boolean).join(' · ');
