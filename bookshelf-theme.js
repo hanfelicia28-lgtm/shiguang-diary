@@ -2,6 +2,7 @@ const themeKey = 'pocket-planet-bookshelf-theme';
 const themeColors = {
   mint: '#a1dcd7',
   floral: '#faf5dd',
+  wood: '#e8e1d3',
 };
 
 export function setupBookshelfTheme() {

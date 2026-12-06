@@ -1,0 +1,196 @@
+body[data-bookshelf-theme="wood"] .library {
+  --oak-texture: url("./assets/bookshelf-oak.png");
+  --wall-color: #e8e1d3;
+  --library-ink: #352a22;
+  --library-muted: #57473a;
+  --shelf-face: #926641;
+  --shelf-edge: #604126;
+  background:
+    radial-gradient(ellipse at 15% 14%, #fffaf0 0%, transparent 57%),
+    radial-gradient(ellipse at 82% 35%, #cabcaa72, transparent 60%),
+    radial-gradient(circle at 30% 30%, #7a655310 .6px, transparent 1.15px) 0 0 / 6px 7px,
+    radial-gradient(circle at 45% 60%, #aa8e6d19 .5px, transparent 1.25px) 0 0 / 9px 10px,
+    var(--wall-color);
+}
+
+body[data-bookshelf-theme="wood"] .library::before {
+  inset: 0;
+  block-size: auto;
+  mask: none;
+  background: linear-gradient(113deg, #fff8e366 4%, #fff8e340 28%, transparent 51%);
+}
+
+body[data-bookshelf-theme="wood"] .library::after {
+  inset-block-end: 0;
+  block-size: 31px;
+  mask: none;
+  transform: none;
+  border-top: 1px solid #bdb09d;
+  background: linear-gradient(to bottom, #fbf3e5 0 3px, #dfd2bd 4px, #d6c8b1 6px, #e4d8c4 12px, #e0d3be);
+}
+
+body[data-bookshelf-theme="wood"] .library .room-inner {
+  padding-top: clamp(24px, 3.5vw, 44px);
+  padding-bottom: clamp(82px, 8vw, 110px);
+}
+
+body[data-bookshelf-theme="wood"] .library .room-nav {
+  padding: 0 0 7px;
+  color: #57473a;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #8a766459;
+  box-shadow: none;
+}
+
+body[data-bookshelf-theme="wood"] .library .room-nav a[aria-current="page"] {
+  color: #714727;
+}
+
+body[data-bookshelf-theme="wood"] .library-theme-picker select {
+  background: #f8f1e5;
+  border-color: #ac9981;
+}
+
+body[data-bookshelf-theme="wood"] .library :is(a, button, select):focus-visible {
+  outline-color: #624129;
+}
+
+body[data-bookshelf-theme="wood"] .library-display {
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(25px, 3vw, 43px);
+  max-width: 1160px;
+  margin: clamp(25px, 4vw, 53px) auto 0;
+}
+
+body[data-bookshelf-theme="wood"] .library-header {
+  text-align: center;
+}
+
+body[data-bookshelf-theme="wood"] .library-bookplate {
+  min-height: 0;
+  align-items: baseline;
+  flex-direction: row;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .55rem 1rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+body[data-bookshelf-theme="wood"] .library-bookplate::before,
+body[data-bookshelf-theme="wood"] .library-florals {
+  display: none;
+}
+
+body[data-bookshelf-theme="wood"] .library-header h1 {
+  font: 700 clamp(2.35rem, 5vw, 4.2rem)/1 Georgia, serif;
+  color: #402b1d;
+}
+
+body[data-bookshelf-theme="wood"] .library-bookplate p {
+  align-self: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: #6b5442;
+}
+
+body[data-bookshelf-theme="wood"] .library-hint {
+  display: block;
+  margin: .55rem 0 0;
+  padding: 0;
+  color: #59483b;
+  background: transparent;
+}
+
+body[data-bookshelf-theme="wood"] .library-shelf {
+  --shelf-lip: 1.125rem;
+  --case-side: clamp(.5rem, 1.35vw, 1rem);
+  column-gap: .3rem;
+  border: solid transparent;
+  border-width: .85rem var(--case-side) 1.15rem;
+  border-radius: 2px;
+  outline: 1px solid #604125;
+  background:
+    repeating-linear-gradient(to bottom,
+      #4b352c48 0, #60453322 1rem, transparent 2.55rem,
+      transparent calc(var(--shelf-row-height) - var(--shelf-lip)),
+      #ffda9c72 calc(var(--shelf-row-height) - var(--shelf-lip)),
+      #ad805045 calc(var(--shelf-row-height) - var(--shelf-lip) + 3px),
+      #3a20155e calc(var(--shelf-row-height) - 2px),
+      #2e1b1275 var(--shelf-row-height)) padding-box,
+    repeating-linear-gradient(to bottom,
+      #dfcfb5 0,
+      #e5d7bf calc(var(--shelf-row-height) - var(--shelf-lip)),
+      transparent calc(var(--shelf-row-height) - var(--shelf-lip)),
+      transparent var(--shelf-row-height)) padding-box,
+    linear-gradient(95deg, #58371b51, transparent 55%, #3d231e7c) border-box,
+    var(--oak-texture) center top / 36rem auto repeat border-box #a16f43;
+  box-shadow:
+    inset 8px 0 23px #4a2c234d,
+    inset -9px 0 23px #4a2c234d,
+    2px 5px 0 #573821b8,
+    12px 23px 24px #4733264d,
+    24px 32px 58px #43302424;
+}
+
+body[data-bookshelf-theme="wood"] .library-shelf::before,
+body[data-bookshelf-theme="wood"] .library-shelf::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  inset-inline: calc(-1 * var(--case-side) - 2px);
+  block-size: .36rem;
+  border: 1px solid #6e4728;
+  border-radius: 2px;
+  background:
+    linear-gradient(to bottom, #e0b47b8f, #3e231a6e),
+    var(--oak-texture) center / 34rem auto #a16f43;
+  pointer-events: none;
+}
+
+body[data-bookshelf-theme="wood"] .library-shelf::before {
+  top: -.75rem;
+}
+
+body[data-bookshelf-theme="wood"] .library-shelf::after {
+  bottom: -1.05rem;
+  block-size: .58rem;
+}
+
+body[data-bookshelf-theme="wood"] .library-spine {
+  border-radius: 2px;
+  box-shadow: inset 1px 0 #fff6, inset -2px 0 #291b262b, 2px 3px 6px #58362661;
+}
+
+body[data-bookshelf-theme="wood"] .library-spine-title {
+  max-block-size: calc(var(--book-width) - .35rem);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+body[data-bookshelf-theme="wood"] .library-front {
+  box-shadow: inset 0 0 0 4px var(--binding), 3px 5px 11px #3f291e64;
+}
+
+body[data-bookshelf-theme="wood"] #story {
+  color: #402f24;
+  background: #fcf5e7;
+  border-color: #ae896b;
+  box-shadow: 0 0 0 4px #936741, 0 22px 70px #46322691;
+}
+
+body[data-bookshelf-theme="wood"] #story::backdrop {
+  background: #4f3c2caa;
+}
+
+body[data-bookshelf-theme="wood"] #story .detail-top {
+  border-color: #b29a80;
+}
+
+body[data-bookshelf-theme="wood"] :is(#story-label, #story-meta) {
+  color: #705139;
+}
