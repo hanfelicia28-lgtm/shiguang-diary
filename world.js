@@ -4,7 +4,6 @@ const $=id=>document.getElementById(id);
 let entries=[], selected=null, timer, messageTimer, readOnly=false;
 try{entries=loadEntries(localStorage);}
 catch{readOnly=true;message('无法读取原有手记，已暂停写入。请从“手记与备份”保留原始数据后检查存储。');}
-let discoveries=new Set();try{discoveries=new Set(JSON.parse(localStorage.getItem('shiguang.world.secrets')||'[]').filter(x=>['moon','flower','cat'].includes(x)));}catch{}
 function message(text){$('message').textContent=text;$('message').hidden=false;clearTimeout(messageTimer);messageTimer=setTimeout(()=>{$('message').hidden=true;},4500);}
 function current(){return entries.find(e=>e.id===selected);}
 function entryTitle(e){return e.title.trim()||pageLayouts.get(e.pageLayout)?.title||'无标题手记';}
@@ -144,15 +143,13 @@ function memoryExcerpt(entry){
   const values=layout?.fields&&readPageFields(layout,entry.content);
   return (values?values.filter(value=>value.trim()).join('\n'):entry.content).slice(0,120);
 }
-function renderWorld(){$('entry-count').textContent=entries.filter(e=>!e.deletedAt).length;const wall=$('memory-wall');wall.replaceChildren();if(!entries.some(e=>!e.deletedAt)){const invitation=document.createElement('button');invitation.className='memory-card empty-memory';const title=document.createElement('h3');title.textContent='第一张纸，留给今天';const body=document.createElement('p');body.textContent='还没有手记。写点什么，让这个小宇宙慢慢长大。';invitation.append(title,body);invitation.addEventListener('click',openNotebook);wall.append(invitation);}for(const e of selectEntries(entries,'all').slice(0,6)){const card=document.createElement('button');card.className='memory-card';const date=document.createElement('span');date.className='date';date.textContent=e.date.replaceAll('-',' / ');const title=document.createElement('h3');title.textContent=entryTitle(e);const body=document.createElement('p');body.textContent=memoryExcerpt(e)||'一页空白，等你写下。';const arrow=document.createElement('span');arrow.className='arrow';arrow.textContent='↗';card.append(date,title,body,arrow);card.addEventListener('click',()=>open(e.id));wall.append(card);}$('discovery-count').textContent=`小秘密 ${discoveries.size} / 3 · 到处点点看`;}
+function renderWorld(){$('entry-count').textContent=entries.filter(e=>!e.deletedAt).length;const wall=$('memory-wall');wall.replaceChildren();if(!entries.some(e=>!e.deletedAt)){const invitation=document.createElement('button');invitation.className='memory-card empty-memory';const title=document.createElement('h3');title.textContent='第一张纸，留给今天';const body=document.createElement('p');body.textContent='还没有手记。写点什么，让这个小宇宙慢慢长大。';invitation.append(title,body);invitation.addEventListener('click',openNotebook);wall.append(invitation);}for(const e of selectEntries(entries,'all').slice(0,6)){const card=document.createElement('button');card.className='memory-card';const date=document.createElement('span');date.className='date';date.textContent=e.date.replaceAll('-',' / ');const title=document.createElement('h3');title.textContent=entryTitle(e);const body=document.createElement('p');body.textContent=memoryExcerpt(e)||'一页空白，等你写下。';const arrow=document.createElement('span');arrow.className='arrow';arrow.textContent='↗';card.append(date,title,body,arrow);card.addEventListener('click',()=>open(e.id));wall.append(card);}}
 for(const b of document.querySelectorAll('[data-open]'))b.addEventListener('click',()=>{
   switch(b.dataset.open){
     case'notebook':case'archive':openNotebook();break;
     case'album':$('album').showModal();break;
   }
 });
-const secrets={moon:'给今天贴一颗星。只完成一件小事，也很好。',flower:'有些页只夹一朵小花，就够了。',cat:'这枚邮票寄给未来的你，盖章日期是今天。'};
-for(const b of document.querySelectorAll('[data-secret]'))b.addEventListener('click',()=>{const id=b.dataset.secret;discoveries.add(id);try{localStorage.setItem('shiguang.world.secrets',JSON.stringify([...discoveries]));}catch{}message(secrets[id]);renderWorld();});
 $('new-page').addEventListener('click',()=>fresh());$('search-notes').addEventListener('input',renderIndex);
 const writingFields='#note-title, #note-body, .template-fields textarea';
 for(const eventName of ['input','compositionend']){
