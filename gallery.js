@@ -1,5 +1,6 @@
 import { COLLECTIONS_KEY, loadCollection, saveCollection, collectionBackup, parseCollectionBackup, mergeCollections } from './collections-model.js';
 import { favorites } from './favorites-data.js?v=public-bookshelf';
+import { loadMovieRecords, renderMovieReview } from './movie-records.js';
 
 import { setupBookshelfTheme } from './bookshelf-theme.js?v=violet-dots';
 
@@ -11,7 +12,7 @@ const publishedBooks = favorites.books.map(({ title, author, year, cover, spineC
   name: title, creator: author ?? '', year: year ?? '', cover: cover ?? '', spineColor, note: reflection ?? '',
 }));
 const states = kind === 'book' ? { wish: '想读', reading: '在读', done: '读过', favorite: '最爱' } : { wish: '想看', done: '看过', favorite: '最爱' };
-let items = [], blocked = false;
+let items = [], blocked = false, movieRecords = [];
 try { items = loadCollection(localStorage); } catch { blocked = true; }
 const selectedItems = () => items.filter(item => item.kind === kind).sort((a, b) => Number(b.state === 'favorite') - Number(a.state === 'favorite') || b.updatedAt.localeCompare(a.updatedAt));
 function text(tag, value, className) {
@@ -49,6 +50,12 @@ function setupExhibit() {
   if (kind === 'book') setupBookshelfTheme();
   $('close-story').addEventListener('click', () => $('story').close());
   renderExhibit();
+  if (kind === 'film') {
+    loadMovieRecords().then(records => {
+      movieRecords = records;
+      renderExhibit();
+    }).catch(() => error('电影记录暂时无法加载，请刷新重试。'));
+  }
 }
 function renderBooks(items) {
   const shelf = $('bookshelf');
@@ -93,7 +100,10 @@ function renderBooks(items) {
 }
 
 function renderExhibit() {
-  const list = selectedItems();
+  const publishedTitles = new Set(movieRecords.map(movie => movie.name));
+  const list = kind === 'film'
+    ? [...movieRecords, ...selectedItems().filter(item => !publishedTitles.has(item.name))]
+    : selectedItems();
   if (kind === 'book') {
     const publishedTitles = new Set(publishedBooks.map(book => book.name));
     renderBooks([...publishedBooks, ...list.filter(book => !publishedTitles.has(book.name))]);
@@ -102,21 +112,19 @@ function renderExhibit() {
   const wall = $('poster-wall');
   if (!wall.dataset.emptyMarkup) wall.dataset.emptyMarkup = wall.innerHTML;
   if (!list.length) {
-    wall.innerHTML = wall.dataset.emptyMarkup;
+    wall.replaceChildren(text('p', '还没有展出的电影记录。', 'gallery-empty'));
     wall.classList.remove('has-collection');
-    for (const button of wall.querySelectorAll('[data-story]')) {
-      button.addEventListener('click', () => openStory({ name: button.dataset.story, creator: '', year: '', cover: '', note: '这是陈列设计示意，不是已收录的作品。你可以从“整理收藏”收进自己的第一本书或第一部电影。' }, true));
-    }
-    $('film-count').textContent = '尚无收藏 · 陈列设计示意';
-    $('film-credit').textContent = '当前封面与名称均为陈列样例，不是你的实际收藏；添加后将展示你的作品。';
+    $('film-count').textContent = '0 部电影';
+    $('film-credit').textContent = '';
     return;
   }
   wall.replaceChildren(); wall.classList.add('has-collection');
   $('film-count').textContent = `${list.length} 部电影，还想再见。`;
-  $('film-credit').textContent = '收藏只保存在当前浏览器。';
+  $('film-credit').textContent = movieRecords.length ? '点开海报，阅读完整观后感。' : '收藏只保存在当前浏览器。';
   list.forEach((item, index) => {
     const wrap = document.createElement('article'); wrap.className = 'poster-wrap';
     const poster = document.createElement('button'); poster.className = `poster p${index % 3 + 1}`;
+    poster.setAttribute('aria-label', item.name);
     const art = document.createElement('span'); art.className = 'poster-art'; art.setAttribute('aria-hidden', 'true');
     poster.append(text('small', item.creator || 'A PERSONAL PICTURE HOUSE'), art, text('strong', item.name), text('small', [item.year, states[item.state]].filter(Boolean).join(' / ')));
     cover(poster, item); poster.addEventListener('click', () => openStory(item));
@@ -144,7 +152,8 @@ function openStory(item, demo = false) {
   const book = kind === 'book';
   $('story-label').textContent = book ? '阅读记录' : 'after the credits.';
   $('story-title').textContent = item.name;
-  $('story-meta').textContent = [item.creator, item.year].filter(Boolean).join(' · ');
+  $('story-meta').textContent = [item.creator, item.year, item.watched && '观看于 ' + item.watched,
+    item.score != null && item.score + ' / 10'].filter(Boolean).join(' · ');
   const state = demo ? '陈列样例' : (states[item.state] || '');
   $('story-state').textContent = state;
   $('story-state').hidden = book && !state;
@@ -153,6 +162,12 @@ function openStory(item, demo = false) {
   art.replaceChildren(text('span', item.name));
   if (book) applyBookBinding(art, item.spineColor);
   cover(art, item);
+  const review = $('movie-review');
+  review.hidden = book || !item.review;
+  review.innerHTML = !book && item.review ? renderMovieReview(item.review) : '';
+  const source = $('movie-review-source');
+  source.hidden = book || !item.recordPath;
+  if (!source.hidden) source.href = './movies/' + encodeURIComponent(item.recordPath);
   $('story').showModal();
 }
 function lockForm() {

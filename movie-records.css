@@ -1,0 +1,29 @@
+body[data-room="film"] #story {
+  width: min(860px, calc(100% - 30px));
+  max-height: calc(100dvh - 38px);
+  overflow-y: auto;
+}
+.movie-review {
+  grid-column: 1 / -1;
+  max-width: 68ch;
+  width: 100%;
+  margin: 12px auto 0;
+  padding-top: 20px;
+  border-top: 1px dashed #baa0b5;
+  font: 16px/1.9 Georgia, "Songti SC", SimSun, serif;
+  overflow-wrap: anywhere;
+}
+.movie-review h2, .movie-review h3 {
+  margin: 1.5em 0 .6em;
+  line-height: 1.5;
+  color: #62445e;
+}
+.movie-review p { font: inherit; margin: 1em 0; }
+.movie-review a { color: #734774; text-underline-offset: 3px; }
+.movie-review blockquote { margin: 1em 0; padding: 0 1em; border-left: 3px solid #bb8eae; }
+.movie-review img { max-width: 100%; height: auto; }
+.movie-review pre { overflow: auto; padding: 1em; background: #eee1de; }
+.movie-review table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
+.movie-review :is(td, th) { border: 1px solid #c7adba; padding: .4em .6em; }
+.movie-review-source { font-size: 12px; color: #80647a; }
+body[data-room="film"] #story-text { white-space: pre-wrap; }
