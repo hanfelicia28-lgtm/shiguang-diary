@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#181425"><meta name="description" content="Pocket Planet，一个收藏日常的拼贴星球：打开日记本写字，翻照片、读信、收藏日常。手记仅保存在当前浏览器。"><title>Pocket Planet · 收藏小小的日常</title><link rel="icon" type="image/svg+xml" href="./icon.svg?v=pocket-planet-20261203"><link rel="stylesheet" href="./world.css?v=pocket-planet-20261203"><link rel="stylesheet" href="./interiors.css?v=soft-pages-20261203"><link rel="stylesheet" href="./collections.css?v=20261204"><link rel="stylesheet" href="./books-label.css?v=floral-book-label"></head><body>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#181425"><meta name="description" content="Pocket Planet，一个收藏日常的拼贴星球：打开日记本写字，翻照片、读信、收藏日常。手记仅保存在当前浏览器。"><title>Pocket Planet · 收藏小小的日常</title><link rel="icon" type="image/svg+xml" href="./icon.svg?v=pocket-planet-20261203"><link rel="stylesheet" href="./world.css?v=pocket-planet-20261203"><link rel="stylesheet" href="./interiors.css?v=notebook-pages"><link rel="stylesheet" href="./collections.css?v=20261204"><link rel="stylesheet" href="./books-label.css?v=floral-book-label"><link rel="stylesheet" href="./notebook-cover.css?v=notebook-pages"><link rel="stylesheet" href="./page-templates.css?v=notebook-pages"></head><body>
 <div class="preview-strip"><span>Pocket Planet / 私人小星球</span><span>日记仅保存在当前浏览器</span></div>
-<header class="world-nav"><a href="#home" class="home-link">✷ POCKET PLANET</a><nav aria-label="世界导航"><button data-open="new">写点什么 ↗</button><button data-open="archive">找回忆</button><a class="manage-link" href="./classic/index.html">手记与备份 ↗</a><button id="backup">存一份备份 ↓</button></nav></header>
+<header class="world-nav"><a href="#home" class="home-link">✷ POCKET PLANET</a><nav aria-label="世界导航"><button data-open="notebook">写点什么 ↗</button><button data-open="archive">找回忆</button><a class="manage-link" href="./classic/index.html">手记与备份 ↗</a><button id="backup">存一份备份 ↓</button></nav></header>
 <main>
 <section class="stage" id="home" aria-labelledby="world-title">
   <div class="orbit orbit-one" aria-hidden="true"></div><div class="orbit orbit-two" aria-hidden="true"></div>
@@ -12,7 +12,11 @@
   <button class="moon-object secret-object" data-secret="moon" aria-label="摸摸月亮，发现一个小秘密"><span class="moon-face" aria-hidden="true">◡</span><span class="object-caption">DO NOT DISTURB THE MOON</span></button>
   <button class="photo-object postcard" data-open="album" aria-label="打开示例相册"><img src="./assets/lake.jpg" alt="湖畔照片"><span>somewhere i want to stay.</span><i class="tape" aria-hidden="true"></i><span class="round-label">回忆<br>入口 ↗</span></button>
   <div class="under-photo" aria-hidden="true">★ &nbsp; DO YOU REMEMBER? &nbsp; ★</div>
-  <button class="diary-object" data-open="new" aria-label="打开日记本，写下今天"><span class="book-spine" aria-hidden="true"></span><span class="diary-corner">PERSONAL / 2026</span><span class="diary-script">dear<br>diary,</span><span class="diary-stamp">只给自己看的<br>一些胡思乱想</span><span class="book-action">打开今天的一页 ↗</span><span class="book-spark" aria-hidden="true">✶</span></button>
+  <button class="diary-object" data-open="notebook" aria-label="打开日记本">
+    <span class="book-spine" aria-hidden="true"></span>
+    <span class="cover-label" aria-hidden="true"><span class="stitched-bow cover-bow"></span></span>
+    <span class="book-action">翻开本子 <span aria-hidden="true">↗</span></span>
+  </button>
   <button class="flower-object secret-object" data-secret="flower" aria-label="点一下这朵花，发现一个小秘密"><span class="flower-head" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><b>☺</b></span><span class="flower-stem" aria-hidden="true"></span><span class="flower-leaf" aria-hidden="true"></span><span class="flower-label">今天也可以<br>什么都不成为。</span></button>
   <button class="letter-object" data-open="letter" aria-label="打开一封写给自己的信"><span class="envelope-fold" aria-hidden="true"></span><span class="letter-stamp">TO:<br>未来的自己</span><span class="letter-seal" aria-hidden="true">♡</span><span class="letter-caption">有些话，晚一点再读。</span></button>
   <button class="photo-object desk-photo" data-open="sample" aria-label="打开最近的一页手记"><img src="./assets/desk.jpg" alt="咖啡与笔记本的示例封面照片"><span>an ordinary afternoon.</span><i class="tape" aria-hidden="true"></i></button>
@@ -28,7 +32,43 @@
 <section class="memory-land" id="memories" aria-labelledby="memory-title"><div class="memory-heading"><span>THE THINGS I DIDN'T WANT TO LOSE</span><h2 id="memory-title">日子标本室<span aria-hidden="true">✷</span></h2><p>在时间里捡到的东西，放在这里。</p></div><div class="memory-wall" id="memory-wall"></div><div class="memory-bottom"><button data-open="archive">翻找所有手记 ↗</button><span id="discovery-count">小秘密 0 / 3 · 到处点点看</span></div></section>
 <footer><span>THIS LITTLE WORLD IS ALWAYS UNDER CONSTRUCTION.</span><p>不是每一天都值得纪念，但每一天都属于你。</p><a href="#home">回到小星球 ↑</a><small>封面与示例摄影：Unsplash · 日记仅保存在当前浏览器，无账号或云端同步</small></footer>
 </main>
-<dialog id="writing" aria-labelledby="dialog-title"><div class="dialog-chrome"><span class="window-wordmark">Pocket Planet <small>· a little room for you</small></span><button id="close-writing" aria-label="合上日记本">×</button></div><div class="writing-layout"><aside class="note-index"><div class="drawer-eyebrow">COLLECTED LITTLE DAYS</div><h2 id="dialog-title">我的纸页抽屉 <span aria-hidden="true">♡</span></h2><button class="new-page" id="new-page">＋ 新的一页</button><label class="find-label">翻找<input id="search-notes" type="search" placeholder="标题、正文、日期"></label><div id="notes-list"></div></aside><section class="writing-paper"><div class="paper-greeting"><span>dear today,</span><span class="paper-flower" aria-hidden="true">✿</span></div><div class="paper-top"><label>日期 <input id="note-date" type="date" required></label><span id="save-status" role="status">只在当前浏览器保存</span></div><div class="page-tools"><div class="paper-palette" role="group" aria-label="纸张颜色"><span>纸张</span><button class="paper-swatch" data-paper="butter" aria-label="奶油纸" aria-pressed="true"></button><button class="paper-swatch" data-paper="rose" aria-label="淡粉纸" aria-pressed="false"></button><button class="paper-swatch" data-paper="lilac" aria-label="浅紫纸" aria-pressed="false"></button></div><label class="font-choice">字迹 <select id="page-font" aria-label="日记字体"><option value="round">软软圆体</option><option value="hand">手写小楷</option></select></label><details class="template-menu" id="template-menu"><summary>新页模板 <span aria-hidden="true">⌄</span></summary><div class="template-options"><p>挑一张纸，开始新的一页</p><button data-template="ordinary"><span aria-hidden="true">☁</span><span><b>平凡的一天</b><small>天气、心情和今天的小事</small></span><span aria-hidden="true">↗</span></button><button data-template="joy"><span aria-hidden="true">✿</span><span><b>收集一点开心</b><small>留住三个微小的好瞬间</small></span><span aria-hidden="true">↗</span></button><button data-template="letter"><span aria-hidden="true">♡</span><span><b>给未来的自己</b><small>把此刻的心事折进信里</small></span><span aria-hidden="true">↗</span></button><small class="template-note">每次新建一页，原来的文字会保留。</small></div></details></div><input id="note-title" aria-label="手记标题" maxlength="160" placeholder="给今天起个名字…"><textarea id="note-body" aria-label="手记正文" placeholder="今天，有什么小事想留在这里？&#10;&#10;慢慢写，我在听。" spellcheck="false"></textarea><div class="paper-bottom"><span id="word-count">0 字</span><button id="export-note">导出这一页 ↓</button></div><p class="writing-error" id="writing-error" role="alert" hidden></p></section></div></dialog>
+<dialog id="writing" aria-labelledby="dialog-title"><div class="dialog-chrome"><span class="stitched-bow page-bow" aria-hidden="true"></span><button id="close-writing" aria-label="合上日记本">×</button></div><div class="writing-layout"><aside class="note-index"><h2 id="dialog-title">手记目录</h2><button class="new-page" id="new-page">＋ 新的一页</button><label class="find-label">翻找<input id="search-notes" type="search" placeholder="标题、正文、日期"></label><div id="notes-list"></div></aside><section class="writing-paper">
+  <div class="paper-top" id="note-controls" hidden>
+    <label>日期 <input id="note-date" type="date" required></label>
+    <div class="paper-actions">
+      <span id="save-status" role="status">只在当前浏览器保存</span>
+      <button id="delete-note" type="button">删除笔记</button>
+    </div>
+  </div><div class="page-tools"><div class="paper-palette" role="group" aria-label="纸张颜色"><span>纸张</span><button class="paper-swatch" data-paper="butter" aria-label="奶油纸" aria-pressed="false"></button><button class="paper-swatch" data-paper="rose" aria-label="淡粉纸" aria-pressed="false"></button><button class="paper-swatch" data-paper="lilac" aria-label="浅紫纸" aria-pressed="true"></button></div><label class="font-choice">字迹 <select id="page-font" aria-label="日记字体"><option value="round">软软圆体</option><option value="hand">手写小楷</option></select></label><details class="template-menu" id="template-menu"><summary>新页模板 <span aria-hidden="true">⌄</span></summary><div class="template-options" id="template-options">
+  <div class="template-picks">
+    <fieldset><legend>花色</legend><div class="template-choices" id="template-designs"></div></fieldset>
+    <fieldset><legend>内页样式</legend><div class="template-choices layout-choices" id="template-layouts"></div></fieldset>
+  </div>
+  <div class="template-preview-panel">
+    <div class="template-leaf template-preview" id="template-preview" aria-hidden="true">
+      <div class="template-heading"><span id="template-preview-title"></span></div>
+      <div id="template-preview-body"></div>
+    </div>
+    <div class="template-result">
+      <p id="template-selection"></p>
+      <button type="button" id="create-template-page">用这个组合新建</button>
+    </div>
+  </div>
+</div></details></div>
+  <div id="notebook-empty" class="notebook-empty" hidden>
+    <h3>还没有手记</h3>
+    <p>点「新的一页」开始写，也可以先选新页模板。</p>
+  </div>
+  <div id="notebook-entry" class="notebook-entry" hidden><input id="note-title" aria-label="手记标题" maxlength="160" placeholder="标题（可留空）"><textarea id="note-body" aria-label="手记正文" spellcheck="false"></textarea><section id="template-leaf" class="template-leaf" hidden></section><div class="paper-bottom"><span id="word-count">0 字</span><button id="export-note">导出这一页 ↓</button></div><p class="writing-error" id="writing-error" role="alert" hidden></p></div></section></div></dialog>
+<dialog id="delete-note-confirm" aria-labelledby="delete-note-title" aria-describedby="delete-note-description">
+  <h2 id="delete-note-title">删除笔记</h2>
+  <p id="delete-note-name"></p>
+  <p id="delete-note-description">这篇笔记会移到回收站，可以从「手记与备份」恢复。</p>
+  <form method="dialog">
+    <button type="submit" autofocus>取消</button>
+    <button id="confirm-delete-note" type="button">移到回收站</button>
+  </form>
+</dialog>
 <dialog id="album" aria-labelledby="album-title"><div class="dialog-chrome"><span id="album-title">a few little moments <small>· 示例相册</small></span><button id="close-album" aria-label="收好照片">×</button></div><div class="album-pages"><figure><img src="./assets/lake.jpg" alt="湖与山的示例照片"><figcaption>有些地方，光是看着就觉得很好。</figcaption></figure><figure><img src="./assets/desk.jpg" alt="咖啡与笔记本的示例照片"><figcaption>一个没有特别安排的下午。</figcaption></figure></div><p class="album-notice">这里先用两张示例照片表现浏览感受，尚不支持上传照片。</p></dialog>
 <div id="message" class="message" role="status" hidden></div>
-<script type="module" src="./world.js?v=soft-pages-20261203"></script></body></html>
+<script type="module" src="./world.js?v=notebook-pages"></script></body></html>

@@ -1,0 +1,139 @@
+.stage,
+#writing {
+  --paper-stock: #f2efea;
+  --scrap-ink: #09161c;
+  --scrap-lavender: #b3adc9;
+  --scrap-yellow: #e5de8e;
+  --scrap-apricot: #ea9f78;
+  --scrap-thread: #947f67;
+}
+
+.stage {
+  --star-shape: polygon(50% 0, 63% 31%, 99% 37%, 73% 61%, 79% 98%, 50% 79%, 19% 98%, 25% 62%, 0 37%, 36% 30%);
+}
+
+.stage .diary-object {
+  width: 281px;
+  height: 323px;
+  padding: 0;
+  background: var(--scrap-lavender) !important;
+  background-image:
+    repeating-linear-gradient(90deg, #09161c0c 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(0deg, #f2efea30 0 1px, transparent 1px 4px) !important;
+  color: var(--scrap-ink) !important;
+  border: 1px solid #4f465e !important;
+  border-radius: 3px 12px 12px 3px;
+  text-align: left;
+  box-shadow: 3px 4px 0 #e9e0cf, 6px 7px 0 #bdb29e, 9px 10px 0 #51485c, 13px 18px 18px #08070f78;
+}
+
+.stage .diary-object::after {
+  content: "";
+  position: absolute;
+  left: 64%;
+  bottom: -24px;
+  width: 19px;
+  height: 20px;
+  background: var(--scrap-yellow);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 67%, 0 100%);
+  z-index: -1;
+}
+
+.stage .book-spine {
+  inset: 0 auto 0 0;
+  width: 21px;
+  border: 0;
+  border-right: 1px solid #524b62;
+  border-radius: 3px 0 0 3px;
+  background: linear-gradient(90deg, #474159, #716786);
+}
+
+.stage .book-spine::after {
+  content: "";
+  position: absolute;
+  inset: 8px 4px 8px auto;
+  border-inline-start: 1px dashed #e8debc;
+}
+
+.cover-label {
+  position: absolute;
+  top: 17%;
+  left: 16%;
+  display: grid;
+  place-items: center;
+  width: 72%;
+  height: 54%;
+  background: var(--paper-stock);
+  box-shadow: 2px 3px 0 #09161c24;
+  border: 1px solid #a29689;
+  transform: rotate(-4deg);
+}
+
+.cover-label::before {
+  position: absolute;
+  inset: 7px;
+  content: "";
+  border: 1px dashed #948675;
+}
+
+.stage .book-action {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  left: 13%;
+  right: 8%;
+  bottom: 6%;
+  padding: 7px 9px;
+  border-top: 1px dashed #09161c6c;
+  font: 13px/1.35 "Microsoft YaHei", "PingFang SC", sans-serif;
+  letter-spacing: 0;
+}
+
+.stitched-bow {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 68px;
+  height: 45px;
+  border-radius: 2px;
+  outline: 1px dashed var(--scrap-thread);
+  outline-offset: -4px;
+  transform: rotate(-7deg);
+  background:
+    linear-gradient(125deg, transparent 44%, var(--paper-stock) 47% 53%, transparent 56%) 43% 70% / 26% 32% no-repeat,
+    linear-gradient(55deg, transparent 44%, var(--paper-stock) 47% 53%, transparent 56%) 57% 70% / 26% 32% no-repeat,
+    var(--scrap-apricot);
+}
+
+.stitched-bow::before,
+.stitched-bow::after {
+  position: absolute;
+  top: 27%;
+  width: 25%;
+  height: 26%;
+  content: "";
+  border: 2px dashed var(--paper-stock);
+  box-shadow: 0 1px 0 var(--scrap-thread);
+}
+
+.stitched-bow::before { right: 49%; border-radius: 60% 92% 38% 60%; transform: rotate(15deg); }
+.stitched-bow::after { left: 49%; border-radius: 92% 60% 60% 38%; transform: rotate(-15deg); }
+.stage .cover-bow {
+  width: 65%;
+  height: auto;
+  aspect-ratio: 1.55;
+  transform: rotate(3deg);
+  box-shadow: 1px 2px 0 #09161c30;
+}
+
+
+@media (max-width: 1000px) {
+ .stage .diary-object { width: 236px; height: 285px; }
+}
+@media (max-width: 700px) {
+ .stage .diary-object { width: 187px; height: 225px; }
+ .stage .book-spine { width: 14px; }
+ .stage .book-action { font-size: 10px; padding: 6px 4px; }
+ .stitched-bow { width: 55px; height: 39px; }
+}

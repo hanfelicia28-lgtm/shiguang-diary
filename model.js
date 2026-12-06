@@ -8,6 +8,7 @@ export function createEntry(type = 'diary') {
   return { id: crypto.randomUUID(), title: '', content: '', type, date: localDate(), mood: '', tags: [], pinned: false, deletedAt: null, createdAt: now, updatedAt: now };
 }
 function validTimestamp(value) { return typeof value === 'string' && Number.isFinite(Date.parse(value)); }
+function validPageOption(value) { return value === undefined || (typeof value === 'string' && /^[a-z][a-z0-9-]{0,39}$/.test(value)); }
 function validDate(value) {
   return typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && new Date(`${value}T12:00:00Z`).toISOString().slice(0, 10) === value;
 }
@@ -20,9 +21,13 @@ export function validateEntries(entries) {
       !['diary', 'note'].includes(e.type) || !validDate(e.date) || !['', ...Object.keys(MOODS)].includes(e.mood) ||
       !Array.isArray(e.tags) || e.tags.length > 30 || e.tags.some(t => typeof t !== 'string' || t.length > 100) ||
       typeof e.pinned !== 'boolean' || !validTimestamp(e.createdAt) || !validTimestamp(e.updatedAt) ||
+      !validPageOption(e.pageLayout) || !validPageOption(e.pageDesign) ||
       !(e.deletedAt === null || validTimestamp(e.deletedAt))) throw new Error('备份包含无效或重复的手记，未导入任何内容。');
     ids.add(e.id);
-    return { id:e.id, title:e.title, content:e.content, type:e.type, date:e.date, mood:e.mood, tags:[...e.tags], pinned:e.pinned, deletedAt:e.deletedAt, createdAt:e.createdAt, updatedAt:e.updatedAt };
+    const entry = { id:e.id, title:e.title, content:e.content, type:e.type, date:e.date, mood:e.mood, tags:[...e.tags], pinned:e.pinned, deletedAt:e.deletedAt, createdAt:e.createdAt, updatedAt:e.updatedAt };
+    if (e.pageLayout !== undefined) entry.pageLayout = e.pageLayout;
+    if (e.pageDesign !== undefined) entry.pageDesign = e.pageDesign;
+    return entry;
   });
 }
 export function parseBackup(text) {

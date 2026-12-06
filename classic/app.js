@@ -1,4 +1,4 @@
-import { STORAGE_KEY, MOODS, localDate, createEntry, loadEntries, persistEntries, parseBackup, makeBackup, mergeEntries, selectEntries } from './model.js';
+import { STORAGE_KEY, MOODS, localDate, createEntry, loadEntries, persistEntries, parseBackup, makeBackup, mergeEntries, selectEntries } from './model.js?v=notebook-pages';
 const $ = id => document.getElementById(id);
 const names = {all:'全部手记',diary:'日记',note:'随手记',pinned:'已置顶',trash:'回收站'};
 let entries = [], selected = null, filter = 'all', saveTimer, toastTimer, storageBroken = false, composing = false;

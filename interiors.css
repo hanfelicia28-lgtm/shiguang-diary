@@ -57,12 +57,39 @@ dialog :is(button, input, textarea, select, summary):focus-visible {
 .note-row small { font-size: 10px; letter-spacing: .5px; }
 .note-row b { font: 14px/1.7 var(--soft-font); margin-top: 4px; }
 .writing-paper { position: relative; padding: 24px 38px 20px; background: var(--sheet); }
-.paper-greeting { display: flex; align-items: center; justify-content: space-between; margin: 0 0 16px; color: #94708c; }
-.paper-greeting > span:first-child { font: italic 40px/1.1 Georgia, serif; letter-spacing: -1.8px; }
-.paper-flower { display: grid; place-items: center; width: 45px; height: 45px; border-radius: 50%; color: #a56b8c; background: #ecd6df; font: 36px/1 Georgia, serif; transform: rotate(12deg); }
 .paper-top { color: #7e6677; font-size: 11px; flex-wrap: wrap; }
 .paper-top input { padding: 6px 9px; border-radius: 10px; background: #ffffff66; border: 1px solid #d9c6cb; font: 12px var(--soft-font); max-width: 145px; }
+.paper-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 6px 11px; margin-inline-start: auto; }
+.notebook-entry { display: contents; }
+.notebook-empty { padding: clamp(46px, 10vh, 90px) 5px; text-align: center; }
+.notebook-empty h3 { margin: 0 0 6px; font-size: 18px; font-weight: 600; }
+.notebook-empty p { margin: 0; color: var(--notebook-muted, #635569); }
 #save-status { font-size: 10px; }
+#delete-note {
+  min-height: 34px;
+  padding: 5px 10px;
+  border: 1px solid #b98591;
+  border-radius: 14px;
+  background: #fffdfa;
+  color: #841737;
+  font-size: 12px;
+}
+#delete-note:hover:not(:disabled) { background: #f5e4e7; }
+#delete-note:disabled { opacity: .55; }
+#delete-note-confirm {
+  width: min(420px, calc(100% - 30px));
+  padding: 20px 23px;
+  border-radius: 15px;
+  background: #f2efea;
+  color: #09161c;
+}
+#delete-note-confirm::backdrop { background: #19112980; backdrop-filter: none; }
+#delete-note-title { margin: 0 0 10px; font-size: 19px; }
+#delete-note-name { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+#delete-note-description { margin: 8px 0 18px; }
+#delete-note-confirm form { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }
+#delete-note-confirm button { min-height: 38px; padding: 7px 11px; border: 1px solid #a89089; border-radius: 9px; background: #fffdfa; }
+#delete-note-confirm #confirm-delete-note { border-color: #841737; background: #841737; color: #fffdfa; }
 .page-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 17px; margin: 18px 0 5px; padding: 10px 0; border-block: 1px dashed #cdb9c4; color: #7c6179; font-size: 11px; }
 .paper-palette { display: flex; align-items: center; gap: 8px; }
 .paper-swatch { width: 21px; height: 21px; border: 1px solid #b79da8; border-radius: 50%; position: relative; }
@@ -77,16 +104,6 @@ dialog :is(button, input, textarea, select, summary):focus-visible {
 .template-menu summary { cursor: pointer; list-style: none; border: 1px solid #b89abb; border-radius: 20px; padding: 6px 13px; background: #eaddec; color: #65466c; white-space: nowrap; }
 .template-menu summary::-webkit-details-marker { display: none; }
 .template-menu summary span { margin-left: 6px; }
-.template-options { position: absolute; z-index: 3; top: calc(100% + 10px); right: 0; width: 290px; padding: 15px; background: #fffbf2; border: 1px solid #ccb3cb; border-radius: 22px; box-shadow: 0 12px 35px #57405a33; }
-.template-options p { margin: 0 6px 10px; font-size: 12px; }
-.template-options button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 12px 10px; margin-bottom: 7px; border-radius: 15px; border: 1px solid #dfcddd; background: #f4eaf2; color: #674d69; text-align: left; }
-.template-options button:nth-of-type(2) { background: #f2efd9; border-color: #dbd4b2; }
-.template-options button:nth-of-type(3) { background: #f9e6ea; border-color: #e6c4cf; }
-.template-options button > span:first-child { font: 23px Georgia, serif; }
-.template-options button > span:last-child { margin-left: auto; }
-.template-options b { display: block; font-size: 13px; font-weight: normal; }
-.template-options small { display: block; font-size: 10px; margin-top: 5px; color: #886b82; }
-.template-note { padding: 0 6px; line-height: 1.8; }
 #note-title { font: 24px/1.6 var(--soft-font); margin: 20px 0 12px; color: #63465f; border-radius: 8px; padding: 2px 0; }
 #note-body { font: 17px/34px var(--soft-font); letter-spacing: .4px; color: #634e63; border: 0; padding: 0 5px; min-height: 210px; resize: vertical; border-radius: 4px; background-image: repeating-linear-gradient(transparent 0 33px, var(--sheet-line) 33px 34px); background-position: 0 0; }
 #writing[data-font="hand"] :is(#note-title, #note-body) { font-family: var(--hand-font); }
@@ -95,12 +112,17 @@ dialog :is(button, input, textarea, select, summary):focus-visible {
 .paper-bottom { margin-top: 14px; border-color: #cbb3c2; padding-top: 12px; font-size: 11px; }
 .paper-bottom button { border: 1px solid #c7acc4; border-radius: 20px; background: #f1e3ed; color: #705275; padding: 8px 15px; font-size: 11px; }
 .writing-error { border-radius: 12px; line-height: 1.7; }
-#album { width: 760px; }
-.album-pages { padding: 35px 30px 20px; gap: 32px; }
-.album-pages figure { border-radius: 20px; padding: 12px 12px 23px; box-shadow: 0 5px 0 #d3bfc3; }
-.album-pages img { border-radius: 13px; }
-.album-pages figcaption { font: 13px/1.9 var(--soft-font); color: #7e5e77; }
-.album-notice { font: 11px/1.8 var(--soft-font); }
+#album { width: 860px; color: #09161c; background: #f2efea; }
+#album-title { margin: 0; font-size: 20px; font-weight: 600; }
+.album-spread { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 19px; padding: 23px; }
+.album-section { padding: clamp(15px, 3vw, 24px); border: 1px solid #b9ac9d; background: #f3ece6; }
+.album-section[data-album="moments"] { background: #dfe0f9; border-color: #aca9cd; }
+.album-section h3 { margin: 0 0 17px; padding-bottom: 10px; border-bottom: 1px dashed #948f9b; font: 600 17px/1.5 var(--soft-font); }
+.album-empty { margin: 0; padding: 18px 0 24px; color: #515064; font-size: 13px; }
+.album-photos { display: grid; gap: 16px; }
+.album-photos figure { margin: 0; padding: 6px; background: #fffdfa; box-shadow: 0 2px 0 #09161c19; }
+.album-photos img { display: block; width: 100%; max-height: 440px; object-fit: contain; }
+.album-photos figcaption { padding: 6px 3px 3px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
 .message { border-radius: 22px; border: 1px solid #c5a4bc; background: #f4e4ed; color: #6e4e6c; box-shadow: 0 8px 25px #08041244; font: 14px/1.9 var(--soft-font); }
 @media(max-width:700px) {
   dialog { max-width: calc(100% - 20px); max-height: calc(100dvh - 20px); border-radius: 24px; }
@@ -119,29 +141,134 @@ dialog :is(button, input, textarea, select, summary):focus-visible {
   .note-row small { font-size: 9px; }
   .note-row b { font-size: 12px; }
   .writing-paper { padding: 22px 20px 18px; min-height: 490px; overflow: visible; }
-  .paper-greeting { margin-bottom: 15px; }
-  .paper-greeting > span:first-child { font-size: 34px; }
-  .paper-flower { width: 36px; height: 36px; font-size: 29px; }
   .paper-top { font-size: 10px; gap: 6px; }
   .paper-top input { font-size: 11px; width: 132px; }
   #save-status { font-size: 9px; }
   .page-tools { gap: 14px 12px; margin-top: 15px; }
   .paper-swatch { width: 23px; height: 23px; }
   .paper-swatch[aria-pressed="true"]::after { line-height: 21px; }
-  .template-menu { margin-left: 0; }
-  .template-options { left: 0; right: auto; width: min(282px, calc(100vw - 66px)); }
   #note-title { font-size: 22px; margin-top: 17px; }
   #note-body { min-height: 238px; font-size: 17px; }
   .paper-bottom button { min-height: 40px; }
-  .album-pages { padding: 27px 20px 20px; }
-  .album-pages figure { width: 245px; }
-  #album-title { font-size: 20px; }
-  #album-title small { display: block; margin-top: 4px; font-size: 10px; }
+  .album-spread { grid-template-columns: minmax(0, 1fr); padding: 14px; gap: 13px; }
   .message { padding: 13px 20px; font-size: 13px; }
 }
 @media print {
   dialog { border-radius: 0; }
-  .paper-greeting, .page-tools { display: none; }
+  .page-tools, #delete-note, #delete-note-confirm { display: none; }
   .writing-paper { background: white; }
   #note-body { background-image: none; }
+}
+
+@media screen {
+  #writing {
+    /* 05 的玉兰粉与 08 的奶黄用于选纸。其余色值沿用星球上的纸艺物件。 */
+    --notebook-cream: #f4e0ab;
+    --notebook-rose: #d6afb5;
+    /* 14 · 米白淡紫星纹对页 */
+    --endpaper: #f3ece6;
+    --lilac-page: #dfe0f9;
+    --lilac-print: #8986d0;
+    --notebook-muted: color-mix(in srgb, var(--scrap-ink) 75%, var(--scrap-lavender));
+    --notebook-line: color-mix(in srgb, var(--scrap-ink) 25%, var(--paper-stock));
+    --notebook-tab: color-mix(in srgb, var(--scrap-lavender) 57%, var(--paper-stock));
+    --sheet: color-mix(in srgb, var(--notebook-cream) 24%, var(--paper-stock));
+    --sheet-line: color-mix(in srgb, var(--scrap-thread) 27%, transparent);
+    --sheet-margin: var(--scrap-apricot);
+    background: var(--paper-stock);
+    color: var(--scrap-ink);
+    border-color: var(--notebook-line);
+  }
+
+  #writing[data-paper="rose"] {
+    --sheet: color-mix(in srgb, var(--notebook-rose) 25%, var(--paper-stock));
+    --sheet-line: color-mix(in srgb, var(--notebook-rose) 38%, transparent);
+  }
+
+  #writing[data-paper="lilac"] {
+    --sheet: var(--lilac-page);
+    --sheet-line: color-mix(in srgb, var(--lilac-print) 33%, transparent);
+    --sheet-margin: var(--lilac-print);
+  }
+
+  #writing .dialog-chrome {
+    background: var(--notebook-tab);
+    border-color: var(--notebook-line);
+  }
+
+  #writing .note-index {
+    border-color: var(--notebook-line);
+    padding-inline-start: 41px;
+    background-color: var(--endpaper);
+    background-image: linear-gradient(270deg, #71688822, transparent 15px), url("./assets/star-endpaper.png");
+    background-size: auto, 28px 78px;
+    background-repeat: no-repeat, repeat-y;
+    background-position: right, left top;
+  }
+
+  #writing :is(.dialog-chrome, .note-index h2, #note-title, #note-body) { color: var(--scrap-ink); }
+  #writing :is(.drawer-eyebrow, .paper-top, .page-tools, .paper-bottom) { color: var(--notebook-muted); }
+  #writing :is(.page-tools, .paper-bottom) { border-color: var(--notebook-line); }
+  #writing :is(#note-title, #note-body)::placeholder { color: var(--notebook-muted); }
+  #writing :is(button, input, textarea, select, summary):focus-visible { outline-color: var(--scrap-ink); }
+
+  #writing .new-page {
+    background: var(--scrap-yellow);
+    color: var(--scrap-ink);
+    box-shadow: 0 2px 0 var(--scrap-thread);
+  }
+
+  #writing .new-page:hover {
+    background: color-mix(in srgb, var(--scrap-yellow) 74%, var(--paper-stock));
+  }
+
+  #writing :is(.note-row.active, .template-menu summary, .paper-bottom button) {
+    border-color: var(--notebook-line);
+    background: var(--notebook-tab);
+    color: var(--scrap-ink);
+  }
+
+  #writing .paper-swatch[data-paper="butter"] { background: var(--notebook-cream); }
+  #writing .paper-swatch[data-paper="rose"] { background: var(--notebook-rose); }
+  #writing .paper-swatch[data-paper="lilac"] { background: var(--lilac-page); }
+
+  #writing {
+    border-radius: 15px 15px 10px 10px;
+    box-shadow: 0 22px 75px #08041280, 0 5px 0 #d5cab4, 0 8px 0 #554c64;
+  }
+
+  #writing .dialog-chrome {
+    justify-content: space-between;
+    padding-block: 9px;
+    border-radius: 14px 14px 0 0;
+  }
+
+  #writing .page-bow { margin-inline-start: 5px; }
+
+  #writing .writing-paper {
+    background: linear-gradient(90deg, #6e5c4520, transparent 25px), var(--sheet);
+  }
+
+  #writing #note-body {
+    --margin-position: 18px;
+    --margin-border: color-mix(in srgb, var(--sheet-margin) 68%, var(--sheet));
+    padding-inline-start: calc(var(--margin-position) + 13px);
+    background-image:
+      linear-gradient(90deg, transparent var(--margin-position), var(--margin-border) var(--margin-position)
+        calc(var(--margin-position) + 1px), transparent calc(var(--margin-position) + 1px)),
+      repeating-linear-gradient(transparent 0 33px, var(--sheet-line) 33px 34px);
+  }
+
+  @media (max-width: 700px) {
+    #writing .note-index {
+      padding-inline-start: 31px;
+      background-size: auto, 21px 59px;
+    }
+
+    #writing .writing-paper {
+      background: var(--sheet);
+    }
+
+    #writing #note-body { --margin-position: 8px; }
+  }
 }
