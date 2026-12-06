@@ -1,7 +1,13 @@
 import { COLLECTIONS_KEY, loadCollection, saveCollection, collectionBackup, parseCollectionBackup, mergeCollections } from './collections-model.js';
+import { favorites } from './favorites-data.js?v=public-bookshelf';
+
 const $ = id => document.getElementById(id);
 const kind = new URLSearchParams(location.search).get('room') === 'film' ? 'film' : 'book';
 const managing = document.body.dataset.mode === 'manage';
+const authorOrder = new Intl.Collator('zh-CN-u-co-pinyin', { sensitivity: 'base' });
+const publishedBooks = favorites.books.map(({ title, author, year, cover, spineColor, reflection }) => ({
+  name: title, creator: author ?? '', year: year ?? '', cover: cover ?? '', spineColor, note: reflection ?? '',
+}));
 const states = kind === 'book' ? { wish: '想读', reading: '在读', done: '读过', favorite: '最爱' } : { wish: '想看', done: '看过', favorite: '最爱' };
 let items = [], blocked = false;
 try { items = loadCollection(localStorage); } catch { blocked = true; }
@@ -34,15 +40,61 @@ window.addEventListener('storage', event => {
 });
 function setupExhibit() {
   $('library').hidden = kind !== 'book'; $('cinema').hidden = kind !== 'film';
-  document.title = `Pocket Planet · ${kind === 'book' ? '书籍世界' : '电影世界'}`;
-  document.body.style.background = kind === 'book' ? '#f5eedc' : '#30212f';
-  document.querySelector('meta[name="theme-color"]').content = kind === 'book' ? '#f5eedc' : '#30212f';
+  document.body.dataset.room = kind;
+  document.title = `Pocket Planet · ${kind === 'book' ? '我喜欢的书' : '电影世界'}`;
+  document.body.style.background = kind === 'book' ? '#f3ece6' : '#30212f';
+  document.querySelector('meta[name="theme-color"]').content = kind === 'book' ? '#f3ece6' : '#30212f';
   $('close-story').addEventListener('click', () => $('story').close());
   renderExhibit();
 }
+function renderBooks(items) {
+  const shelf = $('bookshelf');
+  const count = $('book-count');
+  count.textContent = `${items.length} 本书`;
+  count.hidden = items.length === 0;
+  $('bookshelf-hint').hidden = count.hidden;
+  if (!items.length) {
+    shelf.replaceChildren(text('p', '这里还没有展出的书。', 'library-empty'));
+    return;
+  }
+
+  const ordered = items.map(item => ({
+    item,
+    author: item.creator.trim().replace(/^\[\s*\p{Script=Han}{1,4}\s*\]\s*/u, ''),
+  })).sort((a, b) => Number(!a.author) - Number(!b.author) || authorOrder.compare(a.author, b.author));
+
+  shelf.replaceChildren(...ordered.map(({ item }) => {
+    const slot = text('div', '', 'library-slot');
+    applyBookBinding(slot, item.spineColor);
+    const button = text('button', '', 'library-book');
+    button.type = 'button';
+    button.setAttribute('aria-label', item.name);
+    button.setAttribute('aria-haspopup', 'dialog');
+    button.addEventListener('click', () => openStory(item));
+
+    const volume = text('span', '', 'library-volume');
+    volume.setAttribute('aria-hidden', 'true');
+    const spine = text('span', '', 'library-spine');
+    spine.append(text('span', item.name, 'library-spine-title'));
+    const front = text('span', '', 'library-front');
+    front.append(text('strong', item.name));
+    if (item.creator) front.append(text('small', item.creator));
+    cover(front, item);
+    volume.append(spine, front);
+    button.append(volume);
+    slot.append(button);
+    return slot;
+  }));
+}
+
 function renderExhibit() {
   const list = selectedItems();
-  const wall = $(kind === 'book' ? 'bookshelf' : 'poster-wall');
+  if (kind === 'book') {
+    const publishedTitles = new Set(publishedBooks.map(book => book.name));
+    renderBooks([...publishedBooks, ...list.filter(book => !publishedTitles.has(book.name))]);
+    return;
+  }
+  const wall = $('poster-wall');
   if (!wall.dataset.emptyMarkup) wall.dataset.emptyMarkup = wall.innerHTML;
   if (!list.length) {
     wall.innerHTML = wall.dataset.emptyMarkup;
@@ -50,38 +102,52 @@ function renderExhibit() {
     for (const button of wall.querySelectorAll('[data-story]')) {
       button.addEventListener('click', () => openStory({ name: button.dataset.story, creator: '', year: '', cover: '', note: '这是陈列设计示意，不是已收录的作品。你可以从“整理收藏”收进自己的第一本书或第一部电影。' }, true));
     }
-    $(kind === 'book' ? 'book-count' : 'film-count').textContent = '尚无收藏 · 陈列设计示意';
-    $(kind === 'book' ? 'book-credit' : 'film-credit').textContent = '当前封面与名称均为陈列样例，不是你的实际收藏；添加后将展示你的作品。';
+    $('film-count').textContent = '尚无收藏 · 陈列设计示意';
+    $('film-credit').textContent = '当前封面与名称均为陈列样例，不是你的实际收藏；添加后将展示你的作品。';
     return;
   }
   wall.replaceChildren(); wall.classList.add('has-collection');
-  $(kind === 'book' ? 'book-count' : 'film-count').textContent = `${list.length} ${kind === 'book' ? '本书，留在这里。' : '部电影，还想再见。'}`;
-  $(kind === 'book' ? 'book-credit' : 'film-credit').textContent = '收藏只保存在当前浏览器。';
+  $('film-count').textContent = `${list.length} 部电影，还想再见。`;
+  $('film-credit').textContent = '收藏只保存在当前浏览器。';
   list.forEach((item, index) => {
-    if (kind === 'book') {
-      const book = document.createElement('button'); book.className = `book b${index % 4 + 1}`;
-      book.append(text('small', item.creator || 'A STORY TO KEEP'), text('strong', item.name), text('i', ['✳', '☾', 'a.', '✦'][index % 4]), text('span', item.year || 'POCKET PLANET', 'author'));
-      cover(book, item); book.append(text('span', states[item.state], 'book-state'));
-      book.addEventListener('click', () => openStory(item)); wall.append(book);
-    } else {
-      const wrap = document.createElement('article'); wrap.className = 'poster-wrap';
-      const poster = document.createElement('button'); poster.className = `poster p${index % 3 + 1}`;
-      const art = document.createElement('span'); art.className = 'poster-art'; art.setAttribute('aria-hidden', 'true');
-      poster.append(text('small', item.creator || 'A PERSONAL PICTURE HOUSE'), art, text('strong', item.name), text('small', [item.year, states[item.state]].filter(Boolean).join(' / ')));
-      cover(poster, item); poster.addEventListener('click', () => openStory(item));
-      const caption = document.createElement('div'); caption.className = 'poster-description';
-      caption.append(text('b', item.name + ' ↗'), text('p', item.note.slice(0, 100) || '散场之后，还留在心里的故事。'));
-      wrap.append(poster, caption); wall.append(wrap);
-    }
+    const wrap = document.createElement('article'); wrap.className = 'poster-wrap';
+    const poster = document.createElement('button'); poster.className = `poster p${index % 3 + 1}`;
+    const art = document.createElement('span'); art.className = 'poster-art'; art.setAttribute('aria-hidden', 'true');
+    poster.append(text('small', item.creator || 'A PERSONAL PICTURE HOUSE'), art, text('strong', item.name), text('small', [item.year, states[item.state]].filter(Boolean).join(' / ')));
+    cover(poster, item); poster.addEventListener('click', () => openStory(item));
+    const caption = document.createElement('div'); caption.className = 'poster-description';
+    caption.append(text('b', item.name + ' ↗'), text('p', item.note.slice(0, 100) || '散场之后，还留在心里的故事。'));
+    wrap.append(poster, caption); wall.append(wrap);
   });
 }
+function applyBookBinding(target, color) {
+  if (typeof color !== 'string' || !/^#[0-9a-f]{6}$/i.test(color)) {
+    target.style.removeProperty('--binding');
+    target.style.removeProperty('--binding-ink');
+    return;
+  }
+  const [red, green, blue] = color.slice(1).match(/../g).map(hex => {
+    const channel = Number.parseInt(hex, 16) / 255;
+    return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+  });
+  const luminance = 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+  target.style.setProperty('--binding', color);
+  target.style.setProperty('--binding-ink', luminance > 0.179 ? '#000' : '#fff');
+}
+
 function openStory(item, demo = false) {
-  $('story-label').textContent = kind === 'book' ? 'between the pages.' : 'after the credits.';
+  const book = kind === 'book';
+  $('story-label').textContent = book ? '阅读记录' : 'after the credits.';
   $('story-title').textContent = item.name;
   $('story-meta').textContent = [item.creator, item.year].filter(Boolean).join(' · ');
-  $('story-state').textContent = demo ? '陈列样例' : states[item.state];
-  $('story-text').textContent = item.note || '有些感受，等下一次再遇见时慢慢写。';
-  $('story-art').replaceChildren(text('span', item.name)); cover($('story-art'), item);
+  const state = demo ? '陈列样例' : (states[item.state] || '');
+  $('story-state').textContent = state;
+  $('story-state').hidden = book && !state;
+  $('story-text').textContent = item.note || (book ? '这本书还没有附上阅读记录。' : '有些感受，等下一次再遇见时慢慢写。');
+  const art = $('story-art');
+  art.replaceChildren(text('span', item.name));
+  if (book) applyBookBinding(art, item.spineColor);
+  cover(art, item);
   $('story').showModal();
 }
 function lockForm() {

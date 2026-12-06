@@ -1,20 +1,18 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5eedc"><title>Pocket Planet · 书影世界</title><link rel="icon" href="./icon.svg"><link rel="stylesheet" href="./gallery.css?v=refined-20261204"></head><body data-mode="exhibit"><main>
-<section class="room library" id="library" hidden><div class="room-inner">
-<div class="room-nav"><span>01 / THE READING ROOM</span><nav class="gallery-tabs" aria-label="书影世界"><a href="./gallery.html?room=book" data-tab="book">书籍</a><a href="./gallery.html?room=film" data-tab="film">电影</a></nav><a href="./index.html">← 返回星球</a></div>
-<header class="room-header"><div><span class="eyebrow">BOOKS, MARGINS & LITTLE THOUGHTS</span><h1>between<br><em>the pages.</em></h1><p>一本书，一段借来的生活。<span class="little-spark" aria-hidden="true">✳</span></p></div><aside class="margin-note"><span>please, stay a little.</span>可以从任何一本开始。<br>也可以只是坐一会儿。</aside></header>
-<div class="shelf-label"><span>THE ONES THAT STAYED</span><span id="book-count">一些舍不得合上的故事 ↘</span></div>
-<div class="shelf" id="bookshelf" aria-label="书籍陈列">
-<button class="book b1" data-story="森林来信"><small>LETTERS FROM<br>THE WOODS</small><strong>森林来信</strong><i aria-hidden="true">✳</i><span class="author">一本书封排版示意</span></button>
-<button class="book spine" data-story="在别处"><span>elsewhere</span>在别处 · 留一个书签</button>
-<button class="book b2" data-story="星期天的房间"><small>A ROOM<br>FOR SUNDAY</small><i aria-hidden="true">☾</i><strong>星期天<br>的房间</strong><span class="author">一本书封排版示意</span></button>
-<button class="book b3" data-story="慢慢成为自己"><small>NOTES ON<br>BECOMING</small><strong>慢慢成为<br>自己</strong><i aria-hidden="true">a.</i><span class="author">一本书封排版示意</span></button>
-<button class="book spine spine-alt" data-story="春日散步">春日散步<span>walking home</span></button>
-<button class="book b4" data-story="夜航笔记"><small>AFTER<br>MIDNIGHT</small><i aria-hidden="true">✦</i><strong>夜航笔记</strong><span class="author">一本书封排版示意</span></button>
-<div class="book-stack"><div class="cup" aria-hidden="true"></div><button data-story="尚未读完的夏天">a summer, unfinished</button><button data-story="诗与远方">poems & little things</button><button data-story="再读一页">one more chapter</button></div>
-</div><div class="shelf-captions"><span>封面、书脊、叠书，留一点不整齐。</span><span>点击任意一本，翻开阅读纸页。</span></div>
-<div class="reading-table"><article class="quote-paper"><span>A NOTE LEFT IN THE MARGIN</span><blockquote>“有些故事读完了，<br>却还在生活里继续。”</blockquote><small>设计示意文案 · 不对应真实书籍引文</small></article><aside class="reading-note"><h2>a small reading ritual.</h2><p>一杯热饮，一小段安静。<br>有些故事，值得一读再读。</p></aside></div>
-<footer class="room-footer"><span>POCKET PLANET / A PERSONAL LIBRARY</span><a href="./collection-manage.html?room=book">整理收藏 ↗</a></footer>
-</div><p class="credits" id="book-credit">收藏仅保存在当前浏览器。</p></section>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5eedc"><title>Pocket Planet · 书影世界</title><link rel="icon" href="./icon.svg"><link rel="stylesheet" href="./gallery.css?v=refined-20261204"><link rel="stylesheet" href="./bookshelf.css?v=public-bookshelf"></head><body data-mode="exhibit"><main>
+<section class="room library" id="library" aria-labelledby="library-title" hidden>
+  <div class="room-inner">
+    <div class="room-nav">
+      <nav class="gallery-tabs" aria-label="书影世界"><a href="./gallery.html?room=book" data-tab="book">书籍</a><a href="./gallery.html?room=film" data-tab="film">电影</a></nav>
+      <a href="./index.html">← 返回星球</a>
+    </div>
+    <header class="library-header">
+      <h1 id="library-title">我喜欢的书</h1>
+      <p id="book-count" hidden></p>
+    </header>
+    <div class="library-shelf" id="bookshelf" role="group" aria-label="虚拟书架" aria-describedby="bookshelf-hint"></div>
+    <p class="library-hint" id="bookshelf-hint" hidden>点一本书，翻看我的阅读记录。</p>
+  </div>
+</section>
 <section class="room cinema" id="cinema" hidden><div class="room-inner">
 <div class="room-nav"><span>02 / THE PICTURE HOUSE</span><nav class="gallery-tabs" aria-label="书影世界"><a href="./gallery.html?room=book" data-tab="book">书籍</a><a href="./gallery.html?room=film" data-tab="film">电影</a></nav><a href="./index.html">← 返回星球</a></div>
 <header class="cinema-heading"><div><span class="eyebrow">AFTER THE CREDITS ROLL</span><h1>the films<br><em>that stayed.</em></h1><p>散场了，有些故事还没有结束。</p></div><aside class="screen-ticket"><small>POCKET PICTURE HOUSE</small><strong>ADMIT<br>ONE ♡</strong><span>留一张票，给下次重逢。</span></aside></header>
@@ -27,4 +25,4 @@
 <footer class="room-footer"><span>POCKET PLANET / A PERSONAL CINEMA</span><a href="./collection-manage.html?room=film">整理收藏 ↗</a></footer>
 </div><p class="credits" id="film-credit">收藏仅保存在当前浏览器。</p></section>
 </main>
-<dialog id="story" aria-labelledby="story-title"><div class="detail-top"><span id="story-label">between the pages.</span><button aria-label="返回展览" id="close-story">×</button></div><article class="detail-layout"><div class="detail-art" id="story-art"></div><div class="detail-copy"><span id="story-state" class="state-stamp"></span><h2 id="story-title"></h2><span id="story-meta" class="detail-meta"></span><div class="detail-rule"></div><p id="story-text"></p></div></article></dialog><p id="gallery-error" class="gallery-error" role="alert" hidden></p><script type="module" src="./gallery.js?v=refined-20261204"></script></body></html>
+<dialog id="story" aria-labelledby="story-title"><div class="detail-top"><span id="story-label">between the pages.</span><button aria-label="返回展览" id="close-story">×</button></div><article class="detail-layout"><div class="detail-art" id="story-art"></div><div class="detail-copy"><span id="story-state" class="state-stamp"></span><h2 id="story-title"></h2><span id="story-meta" class="detail-meta"></span><div class="detail-rule"></div><p id="story-text"></p></div></article></dialog><p id="gallery-error" class="gallery-error" role="alert" hidden></p><script type="module" src="./gallery.js?v=public-bookshelf"></script></body></html>

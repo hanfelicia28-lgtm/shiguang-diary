@@ -1,0 +1,270 @@
+.library {
+  --library-paper: #f3ece6;
+  --library-ink: #352d42;
+  --library-muted: #62586e;
+  --shelf-face: #b3adc9;
+  --shelf-edge: #77718e;
+  --book-type: "Songti SC", "Noto Serif CJK SC", "SimSun", Georgia, serif;
+  min-height: 100vh;
+  background: var(--library-paper);
+  color: var(--library-ink);
+}
+
+.library .room-nav {
+  color: var(--library-muted);
+  border-bottom: 1px solid #c7bdc5;
+  align-items: center;
+  padding-bottom: 12px;
+}
+
+.library .room-nav a {
+  font-size: .875rem;
+}
+
+.library-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: clamp(32px, 7vw, 76px) 0 22px;
+}
+
+.library-header h1 {
+  margin: 0;
+  font: 700 clamp(2rem, 5vw, 3.5rem)/1.2 var(--book-type);
+}
+
+.library-header p,
+.library-hint,
+.library-empty {
+  font-size: .875rem;
+  color: var(--library-muted);
+}
+
+.library-header p {
+  margin: 0;
+}
+
+.library-shelf {
+  --shelf-row-height: 15rem;
+  --shelf-lip: .875rem;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: .375rem;
+  min-height: var(--shelf-row-height);
+  padding-inline: clamp(.75rem, 3vw, 2rem);
+  isolation: isolate;
+  border-inline: 1px solid #c4bccc;
+  background:
+    repeating-linear-gradient(to bottom,
+      #352d4219, transparent 1.5rem,
+      transparent calc(var(--shelf-row-height) - var(--shelf-lip)),
+      #d2cde1 calc(var(--shelf-row-height) - var(--shelf-lip)),
+      var(--shelf-face) calc(var(--shelf-row-height) - var(--shelf-lip) + 3px),
+      var(--shelf-face) calc(var(--shelf-row-height) - 2px),
+      var(--shelf-edge) calc(var(--shelf-row-height) - 2px),
+      var(--shelf-edge) var(--shelf-row-height)),
+    #e7e4f0;
+  box-shadow: 0 13px 18px -14px #55496180;
+}
+
+.library-empty {
+  display: grid;
+  place-items: center;
+  flex: 1;
+  margin: 0;
+  padding-bottom: var(--shelf-lip);
+}
+
+.library-hint {
+  margin: 16px 0 0;
+}
+
+.library-slot {
+  --binding: #b3adc9;
+  --binding-ink: #31283e;
+  --book-width: 3.125rem;
+  --book-height: 10.25rem;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  flex: 0 0 var(--book-width);
+  height: var(--shelf-row-height);
+  padding-bottom: calc(var(--shelf-lip) + 2px);
+}
+
+.library-slot:nth-child(6n+2) {
+  --binding: #e5de8e;
+  --book-width: 3.625rem;
+  --book-height: 11.375rem;
+}
+
+.library-slot:nth-child(6n+3) {
+  --binding: #d6afb5;
+  --book-width: 2.875rem;
+  --book-height: 9.5rem;
+}
+
+.library-slot:nth-child(6n+4) {
+  --binding: #abae67;
+  --book-width: 3.5rem;
+  --book-height: 10.75rem;
+}
+
+.library-slot:nth-child(6n+5) {
+  --binding: #666e93;
+  --binding-ink: #fffaf2;
+  --book-height: 11.75rem;
+}
+
+.library-slot:nth-child(6n) {
+  --binding: #ea9f78;
+  --book-width: 3.375rem;
+  --book-height: 10.5rem;
+}
+
+.library-book {
+  position: relative;
+  width: 100%;
+  height: var(--book-height);
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--binding-ink);
+  perspective: 680px;
+}
+
+.library-volume {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform .28s ease;
+  pointer-events: none;
+}
+
+.library-spine,
+.library-front {
+  position: absolute;
+  border-radius: 3px;
+  backface-visibility: hidden;
+  background-color: var(--binding);
+}
+
+.library-spine {
+  display: grid;
+  place-items: center;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, #fff3, transparent 18%, #2a233426),
+    linear-gradient(to bottom, transparent .625rem, #31283e42 .625rem .7rem, transparent .7rem calc(100% - .7rem), #31283e42 calc(100% - .7rem) calc(100% - .625rem), transparent calc(100% - .625rem));
+  box-shadow: inset 1px 0 #fff5, inset -1px 0 #352d4233, 0 2px 3px #352d4240;
+}
+
+.library-spine-title {
+  writing-mode: vertical-rl;
+  max-inline-size: calc(var(--book-height) - 2rem);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 700 .95rem/1.25 var(--book-type);
+  letter-spacing: .045em;
+}
+
+.library-front {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: start;
+  gap: .5rem;
+  inset-block: 0;
+  inset-inline-start: 100%;
+  width: calc(var(--book-height) * .67);
+  padding: 1rem .85rem;
+  overflow: hidden;
+  transform-origin: left center;
+  transform: rotateY(90deg);
+  background-image: linear-gradient(to right, #251e322b, transparent 15%);
+  border: 1px solid #352d4244;
+  box-shadow: inset 0 0 0 5px var(--binding), inset 0 0 0 6px #352d4244, 2px 4px 8px #352d4244;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.library-front strong {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  font: 700 .98rem/1.4 var(--book-type);
+}
+
+.library-front small {
+  font-size: .68rem;
+}
+
+.library-front .gallery-cover {
+  object-fit: contain;
+  border-radius: inherit;
+  background: var(--binding);
+}
+
+.library-book:focus-visible {
+  outline: 2px solid #50426a;
+  outline-offset: 3px;
+}
+
+.library-slot:focus-within {
+  z-index: 1;
+}
+
+@media (min-width: 30rem) {
+  .library-shelf:has(.library-slot) {
+    padding-inline-end: 8.5rem;
+  }
+
+  .library-book:focus-visible .library-volume {
+    transform: translateY(-.625rem) rotateY(-68deg);
+  }
+}
+
+@media (min-width: 30rem) and (hover: hover) and (pointer: fine) {
+  .library-slot:hover {
+    z-index: 2;
+  }
+
+  .library-book:hover .library-volume {
+    transform: translateY(-.625rem) rotateY(-68deg);
+  }
+}
+
+body[data-room="book"] #story {
+  background: #f3ece6;
+  color: #352d42;
+  border-color: #b3adc9;
+  border-radius: 8px;
+}
+
+body[data-room="book"] #story .detail-art {
+  background: var(--binding, #dfdef1);
+  color: var(--binding-ink, inherit);
+  overflow-wrap: anywhere;
+}
+
+body[data-room="book"] #story .detail-art img {
+  object-fit: contain;
+}
+
+body[data-room="book"] #story .detail-rule {
+  margin-top: 10px;
+}
+
+body[data-room="book"] #story .detail-copy {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+body[data-room="book"] #story-text {
+  white-space: pre-wrap;
+}
