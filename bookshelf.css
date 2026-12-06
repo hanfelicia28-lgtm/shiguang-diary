@@ -1,29 +1,66 @@
 .library {
-  --library-night: #281b2d;
-  --library-paper: #e0d0e7;
-  --library-ink: #3b2039;
-  --library-muted: #dac6d9;
-  --library-brass: #dec494;
-  --shelf-face: #663f54;
-  --shelf-edge: #2d1b2e;
+  --library-mint: #a1dcd7;
+  --library-paper: #fff1e8;
+  --library-ink: #452f37;
+  --library-muted: #56404a;
+  --library-rose: #d9a3ad;
+  --library-lace: #f8dadd;
+  --shelf-face: #d6a0ac;
+  --shelf-edge: #b77888;
+  --gingham-horizontal: repeating-linear-gradient(0deg, #d583982e 0 1px, transparent 1px 14px, #d583981a 14px 27px);
+  --gingham-vertical: repeating-linear-gradient(90deg, #d583982e 0 1px, transparent 1px 14px, #d583981a 14px 27px);
   --book-type: "Songti SC", "Noto Serif CJK SC", "STSong", "SimSun", Georgia, serif;
+  position: relative;
   min-height: 100vh;
   background:
-    radial-gradient(ellipse at 48% 0%, #5d385347, transparent 64%),
-    var(--library-night);
+    var(--gingham-horizontal) 0 100% / 100% 3.1rem no-repeat,
+    var(--gingham-vertical) 0 100% / 100% 3.1rem no-repeat,
+    linear-gradient(var(--library-lace) 0 0) 0 100% / 100% 3.1rem no-repeat,
+    radial-gradient(circle at 7px 7px, #fffdf5 0 2.6px, #ffffff88 3.1px, transparent 3.8px) 0 0 / 34px 44px,
+    radial-gradient(circle at 7px 7px, #fffdf5 0 2.6px, #ffffff88 3.1px, transparent 3.8px) 17px 22px / 34px 44px,
+    var(--library-mint);
   color: var(--library-muted);
+}
+
+.library::before,
+.library::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  block-size: 24px;
+  background:
+    radial-gradient(circle, #fffcf3 0 1px, transparent 1.8px) center top 9px / 7px 7px repeat,
+    repeating-linear-gradient(45deg, #b9728160 0 1px, transparent 1px 5px) 0 0 / 100% 5px no-repeat,
+    linear-gradient(#cb909e, #efbbc3 50%, #f8d9dc);
+  mask:
+    linear-gradient(#000 0 0) top / 100% 7px no-repeat,
+    radial-gradient(ellipse 17px 15px at 50% 7px, #000 93%, transparent 100%) center top / 36px 24px repeat-x;
+  pointer-events: none;
+}
+
+.library::before {
+  inset-block-start: 0;
+}
+
+.library::after {
+  inset-block-end: calc(3.1rem - 6px);
+  transform: scaleY(-1);
 }
 
 .library .room-inner {
   max-width: 1320px;
-  padding: clamp(23px, 4vw, 49px) clamp(17px, 4.2vw, 58px) clamp(48px, 7vw, 92px);
+  position: relative;
+  z-index: 1;
+  padding: clamp(37px, 4.7vw, 57px) clamp(17px, 4.2vw, 58px) clamp(98px, 9vw, 120px);
 }
 
 .library .room-nav {
   color: var(--library-muted);
-  border-bottom: 1px solid #bd99b65e;
   align-items: center;
-  padding-bottom: 13px;
+  padding: 0 12px;
+  border: 1px solid #c999a385;
+  background: #fff5eced;
+  box-shadow: 0 3px 0 #6b99963b;
 }
 
 .library .room-nav a {
@@ -33,7 +70,11 @@
 }
 
 .library .room-nav a[aria-current="page"] {
-  color: var(--library-brass);
+  color: #843a56;
+}
+
+.library :is(a, button):focus-visible {
+  outline-color: #863957;
 }
 
 .library-display {
@@ -41,7 +82,7 @@
   grid-template-columns: clamp(11rem, 19vw, 16rem) minmax(0, 1fr);
   align-items: start;
   gap: clamp(22px, 3.5vw, 50px);
-  margin-top: clamp(28px, 5vw, 67px);
+  margin-top: clamp(22px, 3.6vw, 47px);
 }
 
 .library-bookplate {
@@ -52,40 +93,81 @@
   justify-content: space-between;
   min-height: clamp(16rem, 23vw, 21rem);
   padding: clamp(20px, 2.8vw, 36px);
-  border: 1px solid #f2e5ed;
-  outline: 1px solid #6f4a68;
-  outline-offset: 4px;
+  border: 1px solid #b97588;
+  border-radius: 3px;
   background-color: var(--library-paper);
   background-image:
-    radial-gradient(circle at 25% 20%, #f3e6f399, transparent 55%),
-    repeating-linear-gradient(98deg, #542c5620, #542c5620 1px, transparent 2px, transparent 5px);
+    linear-gradient(to bottom, #fff4eb 5%, transparent 65%),
+    var(--gingham-horizontal),
+    var(--gingham-vertical);
   color: var(--library-ink);
-  box-shadow: 0 9px 23px #1008128a;
+  box-shadow: 0 3px 0 #fff4ed, 0 5px 0 #ce8a9b, 0 10px 20px #576b6347;
 }
 
-.library-bookplate::before,
-.library-bookplate::after {
+.library-bookplate::before {
   content: "";
   position: absolute;
   z-index: -1;
   pointer-events: none;
+  inset: 8px;
+  border: 1px dashed #b77a8a9e;
+  border-radius: 2px;
 }
 
-.library-bookplate::before {
-  inset: 9px;
-  border: 1px solid #7c547b66;
-}
-
-.library-bookplate::after {
-  right: clamp(18px, 2.5vw, 32px);
-  bottom: 23px;
-  width: clamp(2.6rem, 5vw, 4.5rem);
+.library-florals {
+  position: absolute;
+  right: -8px;
+  bottom: -11px;
+  width: clamp(6.15rem, 11vw, 9.4rem);
   aspect-ratio: 1;
-  background: #78557866;
-  clip-path: polygon(50% 0, 59% 40%, 100% 50%, 59% 59%, 50% 100%, 41% 59%, 0 50%, 41% 41%);
+  isolation: isolate;
+  pointer-events: none;
+}
+
+.library-florals span {
+  --petal-pale: #f9d7dc;
+  --petal-rose: #e9a5b5;
+  --petal-shadow: #cf8a9e;
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 80%;
+  aspect-ratio: 1;
+  background:
+    radial-gradient(circle at 49% 50%, #92754b 0 2%, #dfb976 3% 6%, #f5d7aa 7% 10%, transparent 11%),
+    repeating-linear-gradient(103deg, #894c7010 0 1px, transparent 2px 4px),
+    radial-gradient(ellipse at 50% 50%, var(--petal-shadow) 10%, var(--petal-rose) 31%, var(--petal-pale) 76%);
+  mask:
+    radial-gradient(ellipse 21% 28% at 48% 24%, #000 93%, transparent 99%),
+    radial-gradient(ellipse 26% 19% at 70% 43%, #000 93%, transparent 99%),
+    radial-gradient(ellipse 21% 27% at 63% 66%, #000 93%, transparent 99%),
+    radial-gradient(ellipse 24% 22% at 35% 69%, #000 93%, transparent 99%),
+    radial-gradient(ellipse 25% 19% at 27% 44%, #000 93%, transparent 99%);
+  transform: rotate(-17deg);
+}
+
+.library-florals span:nth-child(2) {
+  --petal-rose: #efc7c7;
+  --petal-shadow: #ca899d;
+  right: 57%;
+  bottom: 2%;
+  width: 44%;
+  transform: rotate(22deg);
+}
+
+.library-florals span:nth-child(3) {
+  --petal-pale: #f6c2c9;
+  --petal-rose: #dc8d9e;
+  --petal-shadow: #ad627e;
+  right: 0;
+  bottom: 62%;
+  width: 37%;
+  transform: rotate(11deg);
 }
 
 .library-header h1 {
+  position: relative;
+  z-index: 1;
   margin: 0;
   font: 700 clamp(2.4rem, 4.3vw, 3.65rem)/1.13 var(--book-type);
   letter-spacing: .015em;
@@ -104,12 +186,14 @@
 }
 
 .library-bookplate p {
+  position: relative;
+  z-index: 1;
   align-self: flex-start;
   margin: 1.5rem 0 0;
   padding-top: .45rem;
-  border-top: 1px solid #8e678a;
+  border-top: 1px solid #b27587;
   font: 700 .9rem/1.3 var(--book-type);
-  color: #573751;
+  color: #753d51;
 }
 
 .library-shelf {
@@ -122,22 +206,22 @@
   min-height: var(--shelf-row-height);
   padding-inline: clamp(.65rem, 1.9vw, 1.75rem);
   isolation: isolate;
-  border: 7px solid #4a2d43;
+  border: 7px solid #cd919f;
   border-block-width: 9px 6px;
   border-radius: 4px 4px 1px 1px;
-  outline: 1px solid #80566e;
+  outline: 1px solid #aa7083;
   background:
     repeating-linear-gradient(to bottom,
-      #1c101d9c, transparent 2.3rem,
+      #b5748877, transparent 2.05rem,
       transparent calc(var(--shelf-row-height) - var(--shelf-lip)),
-      #9b6980 calc(var(--shelf-row-height) - var(--shelf-lip)),
-      var(--shelf-face) calc(var(--shelf-row-height) - var(--shelf-lip) + 4px),
+      #f1c4c8 calc(var(--shelf-row-height) - var(--shelf-lip)),
+      var(--shelf-face) calc(var(--shelf-row-height) - var(--shelf-lip) + 3px),
       var(--shelf-face) calc(var(--shelf-row-height) - 2px),
       var(--shelf-edge) calc(var(--shelf-row-height) - 2px),
       var(--shelf-edge) var(--shelf-row-height)),
-    repeating-linear-gradient(101deg, #e2b0b808, #e2b0b808 1px, transparent 2px, transparent 7px),
-    linear-gradient(90deg, #4d3048, #58384e 50%, #40263a);
-  box-shadow: 0 22px 42px #160d1ac7, inset 7px 0 10px #21112161, inset -7px 0 10px #21112161;
+    repeating-linear-gradient(96deg, #d696a916, #d696a916 1px, transparent 2px, transparent 6px),
+    linear-gradient(90deg, #edcbd0, #f9e4de 50%, #ebc8ce);
+  box-shadow: 0 12px 22px #4f77765c, inset 7px 0 10px #92586f40, inset -7px 0 10px #92586f40;
 }
 
 .library-empty {
@@ -149,7 +233,11 @@
 }
 
 .library-hint {
+  display: table;
   margin: 19px 0 0;
+  padding: .28rem .55rem;
+  border-radius: 2px;
+  background: #fdf4ebdc;
 }
 
 .library-slot {
@@ -230,7 +318,7 @@
   background-image:
     linear-gradient(to right, #fff3, transparent 18%, #1d101d29),
     linear-gradient(to bottom, transparent .625rem, #31283e42 .625rem .7rem, transparent .7rem calc(100% - .7rem), #31283e42 calc(100% - .7rem) calc(100% - .625rem), transparent calc(100% - .625rem));
-  box-shadow: inset 1px 0 #fff5, inset -1px 0 #352d4233, 1px 3px 5px #190f1aba;
+  box-shadow: inset 1px 0 #fff5, inset -1px 0 #352d4233, 1px 3px 5px #754c5b63;
 }
 
 .library-spine-title {
@@ -282,7 +370,7 @@
 }
 
 .library-book:focus-visible {
-  outline: 2px solid var(--library-brass);
+  outline: 2px solid #863957;
   outline-offset: 3px;
 }
 
@@ -325,12 +413,11 @@
     padding: 20px 24px;
   }
 
-  .library-bookplate::after {
-    top: 50%;
-    right: 5.4rem;
-    bottom: auto;
-    transform: translateY(-50%);
-    opacity: .52;
+  .library-florals {
+    right: 3.8rem;
+    bottom: -10px;
+    width: 5.5rem;
+    opacity: .7;
   }
 
   .library-header h1 span {
@@ -352,8 +439,11 @@
     font-size: .8125rem;
   }
 
-  .library-bookplate::after {
-    right: 4.4rem;
+  .library-florals {
+    right: 4.12rem;
+    bottom: -14px;
+    width: 3.35rem;
+    opacity: .56;
   }
 
   .library-header h1 {
@@ -379,24 +469,24 @@
 }
 
 body[data-room="book"] #story {
-  background: #f5eaf4;
-  color: #3b2039;
-  border: 1px solid #b38ca9;
+  background: #fff3eb;
+  color: #452f37;
+  border: 1px solid #c28b9a;
   border-radius: 4px;
-  box-shadow: 0 0 0 4px #4b3048, 0 22px 70px #160a18dc;
+  box-shadow: 0 0 0 4px #edbdc7, 0 22px 70px #61495380;
 }
 
 body[data-room="book"] #story::backdrop {
-  background: #201422d8;
+  background: #435a56aa;
 }
 
 body[data-room="book"] #story .detail-top {
   padding-bottom: 10px;
-  border-bottom: 1px solid #ba97b6;
+  border-bottom: 1px dashed #c28b9a;
 }
 
 body[data-room="book"] #story-label {
-  color: #663f54;
+  color: #86445b;
   font: 700 .85rem/1.4 "Songti SC", "Noto Serif CJK SC", "SimSun", serif;
   letter-spacing: .075em;
 }
@@ -407,7 +497,7 @@ body[data-room="book"] #story-title {
 }
 
 body[data-room="book"] #story-meta {
-  color: #75576f;
+  color: #725461;
 }
 
 body[data-room="book"] #story .detail-art {
