@@ -1,3 +1,14 @@
+body[data-room="film"] .cinema {
+  min-height: 100dvh;
+  background: #30212f;
+}
+.cinema .cinema-heading { grid-template-columns: 1fr; }
+.cinema .film-count { margin: 28px 0 36px; color: #bda0b0; font-size: 12px; }
+.cinema .poster-wall { padding-inline: 0; padding-bottom: 40px; }
+.cinema .poster-wrap,
+.cinema .poster-wrap:nth-child(n) { transform: none; margin-top: 0; }
+.cinema .poster-wrap::before { content: none; }
+.cinema .poster { box-shadow: none; }
 body[data-room="film"] #story {
   width: min(860px, calc(100% - 30px));
   max-height: calc(100dvh - 38px);
