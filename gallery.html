@@ -1,8 +1,15 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5eedc"><title>Pocket Planet · 书影世界</title><link rel="icon" href="./icon.svg"><link rel="stylesheet" href="./gallery.css?v=refined-20261204"><link rel="stylesheet" href="./bookshelf.css?v=mint-lace"></head><body data-mode="exhibit"><main>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5eedc"><title>Pocket Planet · 书影世界</title><link rel="icon" href="./icon.svg"><link rel="stylesheet" href="./gallery.css?v=refined-20261204"><link rel="stylesheet" href="./bookshelf.css?v=floral-switch"></head><body data-mode="exhibit"><main>
 <section class="room library" id="library" aria-labelledby="library-title" hidden>
   <div class="room-inner">
     <div class="room-nav">
       <nav class="gallery-tabs" aria-label="书影世界"><a href="./gallery.html?room=book" data-tab="book">书籍</a><a href="./gallery.html?room=film" data-tab="film">电影</a></nav>
+      <label class="library-theme-picker" for="bookshelf-theme">
+        <span>样式</span>
+        <select id="bookshelf-theme">
+          <option value="mint">薄荷波点</option>
+          <option value="floral">花藤纸页</option>
+        </select>
+      </label>
       <a href="./index.html">← 返回星球</a>
     </div>
     <div class="library-display">
@@ -30,4 +37,4 @@
 <footer class="room-footer"><span>POCKET PLANET / A PERSONAL CINEMA</span><a href="./collection-manage.html?room=film">整理收藏 ↗</a></footer>
 </div><p class="credits" id="film-credit">收藏仅保存在当前浏览器。</p></section>
 </main>
-<dialog id="story" aria-labelledby="story-title"><div class="detail-top"><span id="story-label">between the pages.</span><button aria-label="返回展览" id="close-story">×</button></div><article class="detail-layout"><div class="detail-art" id="story-art"></div><div class="detail-copy"><span id="story-state" class="state-stamp"></span><h2 id="story-title"></h2><span id="story-meta" class="detail-meta"></span><div class="detail-rule"></div><p id="story-text"></p></div></article></dialog><p id="gallery-error" class="gallery-error" role="alert" hidden></p><script type="module" src="./gallery.js?v=books"></script></body></html>
+<dialog id="story" aria-labelledby="story-title"><div class="detail-top"><span id="story-label">between the pages.</span><button aria-label="返回展览" id="close-story">×</button></div><article class="detail-layout"><div class="detail-art" id="story-art"></div><div class="detail-copy"><span id="story-state" class="state-stamp"></span><h2 id="story-title"></h2><span id="story-meta" class="detail-meta"></span><div class="detail-rule"></div><p id="story-text"></p></div></article></dialog><p id="gallery-error" class="gallery-error" role="alert" hidden></p><script type="module" src="./gallery.js?v=floral-switch"></script></body></html>

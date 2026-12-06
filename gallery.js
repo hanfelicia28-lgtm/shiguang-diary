@@ -1,6 +1,8 @@
 import { COLLECTIONS_KEY, loadCollection, saveCollection, collectionBackup, parseCollectionBackup, mergeCollections } from './collections-model.js';
 import { favorites } from './favorites-data.js?v=public-bookshelf';
 
+import { setupBookshelfTheme } from './bookshelf-theme.js';
+
 const $ = id => document.getElementById(id);
 const kind = new URLSearchParams(location.search).get('room') === 'film' ? 'film' : 'book';
 const managing = document.body.dataset.mode === 'manage';
@@ -44,6 +46,7 @@ function setupExhibit() {
   document.title = `Pocket Planet · ${kind === 'book' ? 'books' : '电影世界'}`;
   document.body.style.background = kind === 'book' ? '#a1dcd7' : '#30212f';
   document.querySelector('meta[name="theme-color"]').content = kind === 'book' ? '#a1dcd7' : '#30212f';
+  if (kind === 'book') setupBookshelfTheme();
   $('close-story').addEventListener('click', () => $('story').close());
   renderExhibit();
 }
