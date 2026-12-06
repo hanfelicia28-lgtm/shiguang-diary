@@ -10,6 +10,7 @@
   --gingham-horizontal: repeating-linear-gradient(0deg, #d583982e 0 1px, transparent 1px 14px, #d583981a 14px 27px);
   --gingham-vertical: repeating-linear-gradient(90deg, #d583982e 0 1px, transparent 1px 14px, #d583981a 14px 27px);
   --book-type: "Songti SC", "Noto Serif CJK SC", "STSong", "SimSun", Georgia, serif;
+  --books-title-type: "Palatino Linotype", "Book Antiqua", Baskerville, Georgia, serif;
   position: relative;
   min-height: 100vh;
   background:
@@ -192,8 +193,8 @@
   position: relative;
   z-index: 1;
   margin: 0;
-  font: 700 clamp(2.4rem, 4.3vw, 3.65rem)/1.13 var(--book-type);
-  letter-spacing: .015em;
+  font: italic 400 clamp(2.4rem, 4.3vw, 3.65rem)/1.13 var(--books-title-type);
+  letter-spacing: -.025em;
 }
 
 .library-header h1 span {
@@ -552,7 +553,7 @@ body[data-bookshelf-theme="floral"] .library {
   --library-muted: #4d3c4c;
   --shelf-face: #b7ba94;
   --shelf-edge: #90966f;
-  --floral-wall-end: min(65%, 50rem);
+  --floral-footer: clamp(2.6rem, 5vw, 4.8rem);
   background:
     radial-gradient(circle at 9px 9px, #d9d8aa 0 6px, #e4ddb377 6.5px, transparent 7px) 0 0 / 55px 55px,
     radial-gradient(circle at 9px 9px, #d9d8aa 0 6px, #e4ddb377 6.5px, transparent 7px) 27.5px 27.5px / 55px 55px,
@@ -560,14 +561,15 @@ body[data-bookshelf-theme="floral"] .library {
 }
 
 body[data-bookshelf-theme="floral"] .library::before {
-  block-size: var(--floral-wall-end);
+  inset-block: 0 var(--floral-footer);
+  block-size: auto;
   mask: none;
-  background: url("./assets/bookshelf-floral-paper.png") center top / auto 196% repeat-x #faf5dd;
+  background: url("./assets/bookshelf-floral-hd.png") center top / clamp(24rem, 44vw, 39rem) auto repeat #faf5dd;
 }
 
 body[data-bookshelf-theme="floral"] .library::after {
-  inset-block: var(--floral-wall-end) auto;
-  block-size: 6px;
+  inset-block: auto var(--floral-footer);
+  block-size: 4px;
   mask: none;
   transform: none;
   background: #e7d6bf;

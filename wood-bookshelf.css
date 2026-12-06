@@ -86,7 +86,8 @@ body[data-bookshelf-theme="wood"] .library-florals {
 }
 
 body[data-bookshelf-theme="wood"] .library-header h1 {
-  font: 700 clamp(2.35rem, 5vw, 4.2rem)/1 Georgia, serif;
+  font-size: clamp(2.35rem, 5vw, 4.2rem);
+  line-height: 1;
   color: #402b1d;
 }
 
