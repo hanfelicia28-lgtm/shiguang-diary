@@ -1,0 +1,52 @@
+/* User-selected 1801 × 960 collage. Independent artwork keeps each door clickable. */
+.preview-strip, .world-nav { display: none; }
+.stage.collage-home {
+  width: 100%;
+  max-width: none;
+  height: auto;
+  aspect-ratio: 1801 / 960;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.collage-home .scene-background { display: block; width: 100%; height: auto; }
+.collage-home .scene-layer {
+  position: absolute;
+  display: block;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  transform: none;
+}
+.collage-home .scene-layer img { display: block; width: 100%; height: auto; }
+.collage-home :is(a, button).scene-layer { min-width: 24px; min-height: 24px; }
+.collage-home :is(a, button).scene-layer:hover { transform: translateY(-3px); }
+.collage-home :is(a, button).scene-layer:focus-visible { outline: 2px dashed var(--yellow); outline-offset: 2px; }
+.collage-home .scene-sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.scene-orbit-one { left: 17.518%; top: 8.177%; width: 65.019%; }
+.scene-orbit-two { left: 22.682%; top: 22.708%; width: 54.692%; }
+.scene-title { left: 42.088%; top: 6.667%; width: 20.544%; }
+.scene-wordmark { left: 3.914%; top: 3.646%; width: 7.718%; }
+.scene-spark-lilac { left: 25.264%; top: 11.198%; width: 1.888%; }
+.scene-spark-yellow { left: 79.733%; top: 34.479%; width: 1.166%; }
+.scene-spark-blue { left: 19.822%; top: 80.885%; width: 1.582%; }
+.scene-notebook { left: 40.733%; top: 38.958%; width: 19.739%; }
+.scene-cinema { left: 13.437%; top: 26.771%; width: 16.657%; }
+.scene-books { left: 75.347%; top: 42.656%; width: 9.217%; }
+.scene-letter { left: 64.825%; top: 75.573%; width: 13.659%; }
+.collage-home .scene-house {
+  left: 4.331%; top: 66.146%; width: 20.155%; aspect-ratio: 363 / 273;
+  background: url('./assets/home-collage/reference-sprites.png') 4.312% 92.431% / 496.143% 351.648% no-repeat;
+}
+.collage-home .scene-butterfly {
+  left: 79.178%; top: 5.729%; width: 11.660%; aspect-ratio: 210 / 190;
+  background: url('./assets/home-collage/reference-sprites.png') 91.012% 11.948% / 857.619% 505.263% no-repeat;
+}
+@media (max-width: 700px) {
+  .collage-home .scene-cinema { min-width: 44px; }
+  .collage-home .scene-books { min-width: 36px; }
+}

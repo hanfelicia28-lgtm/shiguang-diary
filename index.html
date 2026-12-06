@@ -1,26 +1,25 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#181425"><meta name="description" content="Pocket Planet，一个收藏日常的拼贴星球：打开日记本写字，翻照片、读信、收藏日常。手记仅保存在当前浏览器。"><title>Pocket Planet · 收藏小小的日常</title><link rel="icon" type="image/svg+xml" href="./icon.svg?v=pocket-planet-20261203"><link rel="stylesheet" href="./world.css?v=pocket-planet-20261203"><link rel="stylesheet" href="./interiors.css?v=notebook-pages"><link rel="stylesheet" href="./collections.css?v=20261204"><link rel="stylesheet" href="./books-label.css?v=floral-book-label"><link rel="stylesheet" href="./notebook-cover.css?v=notebook-pages"><link rel="stylesheet" href="./page-templates.css?v=notebook-pages"></head><body>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#181425"><meta name="description" content="Pocket Planet，一个收藏日常的拼贴星球：打开日记本写字，翻照片、读信、收藏日常。手记仅保存在当前浏览器。"><title>Pocket Planet · 收藏小小的日常</title><link rel="icon" type="image/svg+xml" href="./icon.svg?v=pocket-planet-20261203"><link rel="stylesheet" href="./world.css?v=pocket-planet-20261203"><link rel="stylesheet" href="./interiors.css?v=notebook-pages"><link rel="stylesheet" href="./collections.css?v=20261204"><link rel="stylesheet" href="./books-label.css?v=floral-book-label"><link rel="stylesheet" href="./notebook-cover.css?v=notebook-pages"><link rel="stylesheet" href="./page-templates.css?v=notebook-pages"><link rel="stylesheet" href="./home-collage.css?v=chosen-layout"></head><body>
 <div class="preview-strip"><span>Pocket Planet / 私人小星球</span><span>日记仅保存在当前浏览器</span></div>
 <header class="world-nav"><a href="#home" class="home-link">✷ POCKET PLANET</a><nav aria-label="世界导航"><button data-open="notebook">写点什么 ↗</button><button data-open="archive">找回忆</button><a class="manage-link" href="./classic/index.html">手记与备份 ↗</a><button id="backup">存一份备份 ↓</button></nav></header>
 <main>
-<section class="stage" id="home" aria-labelledby="world-title">
-  <div class="orbit orbit-one" aria-hidden="true"></div><div class="orbit orbit-two" aria-hidden="true"></div>
-  <span class="doodle-spark spark-one" aria-hidden="true">✧</span><span class="doodle-spark spark-two" aria-hidden="true">✶</span><span class="doodle-spark spark-three" aria-hidden="true">✳</span>
-  <div class="welcome-label">YOU FOUND MY LITTLE CORNER OF THE INTERNET.</div>
-  <h1 id="world-title"><span class="title-small">A HOME FOR YOUR LITTLE DAYS.</span><span class="title-pocket">Pocket</span><span class="title-planet">Planet<span aria-hidden="true">✳</span></span></h1>
-  <button class="diary-object" data-open="notebook" aria-label="打开日记本">
-    <span class="book-spine" aria-hidden="true"></span>
-    <span class="cover-label" aria-hidden="true"><span class="stitched-bow cover-bow"></span></span>
-    <span class="book-action">翻开本子 <span aria-hidden="true">↗</span></span>
-  </button>
-  <a class="letter-object" href="https://hanfelicia28-lgtm.github.io/pattern-post/" aria-label="打开花色邮局"><span class="envelope-fold" aria-hidden="true"></span><span class="letter-stamp">TO:<br>未来的自己</span><span class="letter-seal" aria-hidden="true">♡</span><span class="letter-caption">有些话，晚一点再读。</span></a>
-  <a href="#memories" class="ticket-object"><span class="ticket-teeth" aria-hidden="true"></span><small>ONE WAY TICKET</small><b>去旧日子里逛逛</b><span>ADMIT ONE &nbsp; / &nbsp; ↓</span></a>
-  <a class="cinema-object" href="./gallery.html?room=film" aria-label="打开我的电影展"><span class="cinema-ticket ticket-back" aria-hidden="true"></span><span class="cinema-ticket ticket-front"><small>POCKET PICTURE HOUSE</small><span class="cinema-star" aria-hidden="true">✷</span><b>Little<br>Cinema</b><span class="ticket-perforation" aria-hidden="true"></span><span class="cinema-admit">我的电影展 ↗ <i>ADMIT ONE</i></span></span></a>
-  <a class="books-object home-books-label books-label" href="./gallery.html?room=book" aria-label="打开我的书籍展">
-    <img src="./assets/books-label.png" alt="" width="1344" height="2016">
-  </a>
-  <div class="site-counter"><span>这里收集了</span><b id="entry-count">0</b><span>个小小的今天。</span></div>
-  <div class="stage-bottom"><span>NO PERFECT DAYS REQUIRED.</span><span>往下，还有一些东西 ↓</span></div>
+<section class="stage collage-home" id="home" aria-labelledby="world-title">
+  <h1 id="world-title" class="scene-sr-only">Pocket Planet</h1>
+  <img class="scene-background" src="./assets/home-collage/background.png" alt="" width="1801" height="960" fetchpriority="high">
+  <img class="scene-layer scene-orbit-one" src="./assets/home-collage/orbit-one.png" alt="">
+  <img class="scene-layer scene-orbit-two" src="./assets/home-collage/orbit-two.png" alt="">
+  <img class="scene-layer scene-title" src="./assets/home-collage/title.png" alt="">
+  <a class="scene-layer scene-wordmark" href="#home" aria-label="Pocket Planet 首页"><img src="./assets/home-collage/wordmark.png" alt=""></a>
+  <img class="scene-layer scene-spark-lilac" src="./assets/home-collage/spark-lilac.png" alt="">
+  <img class="scene-layer scene-spark-yellow" src="./assets/home-collage/spark-yellow.png" alt="">
+  <img class="scene-layer scene-spark-blue" src="./assets/home-collage/spark-blue.png" alt="">
+  <span class="scene-layer scene-house" aria-hidden="true"></span>
+  <span class="scene-layer scene-butterfly" aria-hidden="true"></span>
+  <a class="scene-layer scene-cinema" href="./gallery.html?room=film" aria-label="打开我的电影展"><img src="./assets/home-collage/cinema.png" alt=""></a>
+  <button class="scene-layer scene-notebook" data-open="notebook" aria-label="打开日记本"><img src="./assets/home-collage/notebook.png" alt=""></button>
+  <a class="scene-layer scene-books" href="./gallery.html?room=book" aria-label="打开我的书籍展"><img src="./assets/home-collage/books.png" alt=""></a>
+  <a class="scene-layer scene-letter" href="https://hanfelicia28-lgtm.github.io/pattern-post/" aria-label="打开花色邮局"><img src="./assets/home-collage/letter.png" alt=""></a>
+  <span id="entry-count" hidden>0</span>
 </section>
 <section class="memory-land" id="memories" aria-labelledby="memory-title"><div class="memory-heading"><span>THE THINGS I DIDN'T WANT TO LOSE</span><h2 id="memory-title">日子标本室<span aria-hidden="true">✷</span></h2><p>在时间里捡到的东西，放在这里。</p></div><div class="memory-wall" id="memory-wall"></div><div class="memory-bottom"><button data-open="archive">翻找所有手记 ↗</button></div></section>
 <footer><span>THIS LITTLE WORLD IS ALWAYS UNDER CONSTRUCTION.</span><p>不是每一天都值得纪念，但每一天都属于你。</p><a href="#home">回到小星球 ↑</a><small>封面与示例摄影：Unsplash · 日记仅保存在当前浏览器，无账号或云端同步</small></footer>
