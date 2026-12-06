@@ -3,7 +3,7 @@
   "title": "八月",
   "published": true,
   "director": "张大磊",
-  "cover_image": "https://img.goldposter.com/2017/03/the-summer-is-gone_poster_goldposter_com_10.jpg",
+  "cover_image": "./assets/the-summer-is-gone-still.png",
   "release_date": "2016",
   "watch_date": "",
   "point": null,
