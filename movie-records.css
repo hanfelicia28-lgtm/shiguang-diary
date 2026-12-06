@@ -4,6 +4,8 @@ body[data-room="film"] .cinema {
 }
 .cinema .poster-wall { margin-top: 65px; padding-bottom: 40px; }
 .cinema .poster-wrap::before { content: none; }
+.cinema .poster-description b { font-size: 20px; line-height: 1.6; }
+.cinema .poster-description p { font-size: 16px; line-height: 1.8; }
 body[data-room="film"] #story {
   width: min(860px, calc(100% - 30px));
   max-height: calc(100dvh - 38px);
