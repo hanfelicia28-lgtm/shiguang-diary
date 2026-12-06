@@ -547,84 +547,43 @@ body[data-room="book"] #story-text {
   white-space: pre-wrap;
 }
 
-body[data-bookshelf-theme="floral"] .library {
+body[data-bookshelf-theme="violet"] .library {
   --library-paper: #fffae9;
   --library-ink: #483548;
   --library-muted: #4d3c4c;
   --shelf-face: #b7ba94;
   --shelf-edge: #90966f;
-  --floral-footer: clamp(2.6rem, 5vw, 4.8rem);
   background:
-    radial-gradient(circle at 9px 9px, #d9d8aa 0 6px, #e4ddb377 6.5px, transparent 7px) 0 0 / 55px 55px,
-    radial-gradient(circle at 9px 9px, #d9d8aa 0 6px, #e4ddb377 6.5px, transparent 7px) 27.5px 27.5px / 55px 55px,
-    #a48299;
+    radial-gradient(circle, #e3e3b4 0 4px, transparent 4.6px) 0 0 / 48px 48px,
+    radial-gradient(circle, #e3e3b4 0 4px, transparent 4.6px) 24px 24px / 48px 48px,
+    #9f8297;
 }
 
-body[data-bookshelf-theme="floral"] .library::before {
-  inset-block: 0 var(--floral-footer);
-  block-size: auto;
-  mask: none;
-  background: url("./assets/bookshelf-floral-hd.png") center top / clamp(24rem, 44vw, 39rem) auto repeat #faf5dd;
+body[data-bookshelf-theme="violet"] .library::before,
+body[data-bookshelf-theme="violet"] .library::after {
+  content: none;
 }
 
-body[data-bookshelf-theme="floral"] .library::after {
-  inset-block: auto var(--floral-footer);
-  block-size: 4px;
-  mask: none;
-  transform: none;
-  background: #e7d6bf;
-  border-block: 1px dashed #937d83;
-}
-
-body[data-bookshelf-theme="floral"] .library .room-nav {
+body[data-bookshelf-theme="violet"] .library .room-nav {
   border-color: #b2ad83;
   background: #fffaeeda;
   box-shadow: 0 3px 0 #7d785e36;
 }
 
-body[data-bookshelf-theme="floral"] .library .room-nav a[aria-current="page"] {
+body[data-bookshelf-theme="violet"] .library .room-nav a[aria-current="page"] {
   color: #69405f;
 }
 
-body[data-bookshelf-theme="floral"] .library-theme-picker select {
+body[data-bookshelf-theme="violet"] .library-theme-picker select {
   background: #eee6ee;
   border-color: #a390a4;
 }
 
-body[data-bookshelf-theme="floral"] .library-bookplate {
-  border-color: #8a9467;
-  background-image:
-    linear-gradient(to bottom, #fff9e8 5%, #fff9e841 100%),
-    repeating-linear-gradient(0deg, #aaab8044 0 1px, transparent 1px 20px);
-  box-shadow: 0 3px 0 #fff6e0, 0 5px 0 #9da477, 0 10px 18px #62576a45;
-}
-
-body[data-bookshelf-theme="floral"] .library-bookplate::before {
-  border-color: #a68e9d;
-}
-
-body[data-bookshelf-theme="floral"] .library-bookplate p {
-  border-color: #a18e9f;
-  color: #63445d;
-}
-
-body[data-bookshelf-theme="floral"] .library-florals span:first-child {
-  --petal-pale: #f9dfed;
-  --petal-rose: #e1a9ca;
-  --petal-shadow: #c481ac;
-}
-
-body[data-bookshelf-theme="floral"] .library-florals span:nth-child(2) {
-  --petal-pale: #f3e1f4;
-  --petal-rose: #d4b4df;
-  --petal-shadow: #af8fba;
-}
-
-body[data-bookshelf-theme="floral"] .library-hint {
+body[data-bookshelf-theme="violet"] .library-hint {
   background: #fffaeedf;
 }
 
-body[data-bookshelf-theme="floral"] .library-shelf {
+body[data-bookshelf-theme="violet"] .library-shelf {
   border-color: #a7af86;
   outline-color: #858f64;
   background:
@@ -641,12 +600,12 @@ body[data-bookshelf-theme="floral"] .library-shelf {
   box-shadow: 0 12px 22px #57444e60, inset 7px 0 10px #8a835c3b, inset -7px 0 10px #8a835c3b;
 }
 
-body[data-bookshelf-theme="floral"] #story {
+body[data-bookshelf-theme="violet"] #story {
   background: #fff9e6;
   border-color: #a9ab89;
   box-shadow: 0 0 0 4px #b6b394, 0 22px 70px #61495380;
 }
 
-body[data-bookshelf-theme="floral"] #story::backdrop {
+body[data-bookshelf-theme="violet"] #story::backdrop {
   background: #514251aa;
 }

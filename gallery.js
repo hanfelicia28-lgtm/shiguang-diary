@@ -1,7 +1,7 @@
 import { COLLECTIONS_KEY, loadCollection, saveCollection, collectionBackup, parseCollectionBackup, mergeCollections } from './collections-model.js';
 import { favorites } from './favorites-data.js?v=public-bookshelf';
 
-import { setupBookshelfTheme } from './bookshelf-theme.js?v=wood-shelf';
+import { setupBookshelfTheme } from './bookshelf-theme.js?v=violet-dots';
 
 const $ = id => document.getElementById(id);
 const kind = new URLSearchParams(location.search).get('room') === 'film' ? 'film' : 'book';

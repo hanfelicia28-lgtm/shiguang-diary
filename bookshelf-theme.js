@@ -1,7 +1,7 @@
 const themeKey = 'pocket-planet-bookshelf-theme';
 const themeColors = {
   mint: '#a1dcd7',
-  floral: '#faf5dd',
+  violet: '#9f8297',
   wood: '#e8e1d3',
 };
 
@@ -16,7 +16,9 @@ export function setupBookshelfTheme() {
     // The selector also works when browser storage is disabled.
   }
 
-  const selected = [params.get('theme'), savedTheme].find(theme => Object.hasOwn(themeColors, theme));
+  const selected = [params.get('theme'), savedTheme]
+    .map(theme => theme === 'floral' ? 'violet' : theme)
+    .find(theme => Object.hasOwn(themeColors, theme));
   function applyTheme(theme) {
     picker.value = theme;
     document.body.dataset.bookshelfTheme = theme;
@@ -24,7 +26,7 @@ export function setupBookshelfTheme() {
     document.body.style.background = themeColors[theme];
   }
 
-  applyTheme(selected ?? 'mint');
+  applyTheme(selected ?? 'violet');
   picker.addEventListener('change', () => {
     const theme = picker.value;
     applyTheme(theme);
