@@ -7,8 +7,11 @@ body[data-room="film"] .cinema {
 .cinema .poster-description b { font-size: 20px; line-height: 1.6; }
 .cinema .poster-description p { font-size: 16px; line-height: 1.8; }
 body[data-room="film"] .gallery-cover[src$="the-summer-is-gone-still.png"] {
-  object-fit: contain;
-  background: #0c0b10;
+  object-fit: cover;
+}
+body[data-room="film"] :is(.poster, .detail-art):has(img[src$="the-summer-is-gone-still.png"]) {
+  height: auto;
+  aspect-ratio: 856 / 488;
 }
 body[data-room="film"] #story {
   width: min(860px, calc(100% - 30px));
