@@ -41,7 +41,7 @@ window.addEventListener('storage', event => {
 function setupExhibit() {
   $('library').hidden = kind !== 'book'; $('cinema').hidden = kind !== 'film';
   document.body.dataset.room = kind;
-  document.title = `Pocket Planet · ${kind === 'book' ? '我喜欢的书' : '电影世界'}`;
+  document.title = `Pocket Planet · ${kind === 'book' ? 'books' : '电影世界'}`;
   document.body.style.background = kind === 'book' ? '#a1dcd7' : '#30212f';
   document.querySelector('meta[name="theme-color"]').content = kind === 'book' ? '#a1dcd7' : '#30212f';
   $('close-story').addEventListener('click', () => $('story').close());
