@@ -75,3 +75,14 @@
   .stage .books-object.home-books-label { top: 1020px; right: 8%; width: min(32vw, 122px); }
   .stage .books-ticket.home-books-label { inset: 749px 8% auto auto; }
 }
+
+body[data-bookshelf-theme="wood"] .library-books-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  box-shadow: none;
+}
