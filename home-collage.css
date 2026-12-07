@@ -6,7 +6,10 @@
   max-width: calc(100% - 32px);
   height: 86px;
   margin: -96px auto 10px;
-  mix-blend-mode: screen;
+  isolation: isolate;
+  border-radius: 8px;
+  background: #181425;
+  box-shadow: 0 6px 20px #08050c40;
 }
 .home-music iframe {
   display: block;
@@ -14,7 +17,8 @@
   height: 86px;
   border: 0;
   color-scheme: light;
-  filter: invert(1) hue-rotate(180deg);
+  border-radius: 8px;
+  filter: none;
 }
 .home-music:focus-within { outline: 1px solid #e49cba; outline-offset: 3px; }
 @media (max-width: 900px) {
