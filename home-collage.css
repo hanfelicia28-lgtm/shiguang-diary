@@ -44,7 +44,39 @@
 }
 .collage-home .scene-butterfly {
   left: 79.178%; top: 5.729%; width: 11.660%; aspect-ratio: 210 / 190;
+  perspective: 650px;
+  pointer-events: none;
+  mix-blend-mode: lighten;
+}
+.scene-butterfly::before, .scene-butterfly::after, .scene-butterfly-body {
+  content: '';
+  position: absolute;
+  inset: 0;
   background: url('./assets/home-collage/reference-sprites.png') 91.012% 11.948% / 857.619% 505.263% no-repeat;
+  transform-origin: 24% 74%;
+}
+.scene-butterfly::before {
+  clip-path: polygon(0 0, 70% 0, 58% 52%, 17% 84%, 0 100%);
+  animation: butterfly-upper-wing 1.8s ease-in-out infinite;
+}
+.scene-butterfly::after {
+  clip-path: polygon(70% 0, 100% 0, 100% 100%, 0 100%, 17% 84%, 58% 52%);
+  animation: butterfly-lower-wing 1.8s ease-in-out infinite;
+}
+.scene-butterfly-body {
+  clip-path: polygon(0 45%, 20% 45%, 49% 100%, 22% 100%);
+  z-index: 1;
+}
+@keyframes butterfly-upper-wing {
+  0%, 100% { transform: rotate3d(.65, .76, 0, 0deg); }
+  48% { transform: rotate3d(.65, .76, 0, 36deg); }
+}
+@keyframes butterfly-lower-wing {
+  0%, 100% { transform: rotate3d(.65, .76, 0, 0deg); }
+  48% { transform: rotate3d(.65, .76, 0, -28deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene-butterfly::before, .scene-butterfly::after { animation: none; }
 }
 @media (max-width: 700px) {
   .collage-home .scene-cinema { min-width: 44px; }
