@@ -1,4 +1,25 @@
 /* User-selected 1801 × 960 collage. Independent artwork keeps each door clickable. */
+.home-music {
+  position: relative;
+  z-index: 2;
+  width: 330px;
+  max-width: calc(100% - 32px);
+  height: 86px;
+  margin: -96px auto 10px;
+  mix-blend-mode: screen;
+}
+.home-music iframe {
+  display: block;
+  width: 100%;
+  height: 86px;
+  border: 0;
+  color-scheme: light;
+  filter: invert(1) hue-rotate(180deg);
+}
+.home-music:focus-within { outline: 1px solid #e49cba; outline-offset: 3px; }
+@media (max-width: 900px) {
+  .home-music { margin: 12px auto 20px; }
+}
 .preview-strip, .world-nav { display: none; }
 .stage.collage-home {
   width: 100%;
