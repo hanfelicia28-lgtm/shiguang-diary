@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#181425"><meta name="description" content="Pocket Planet，一个收藏日常的拼贴星球：打开日记本写字，翻照片、读信、收藏日常。手记仅保存在当前浏览器。"><title>Pocket Planet · 收藏小小的日常</title><link rel="icon" type="image/svg+xml" href="./icon.svg?v=pocket-planet-20261203"><link rel="stylesheet" href="./world.css?v=pocket-planet-20261203"><link rel="stylesheet" href="./interiors.css?v=notebook-pages"><link rel="stylesheet" href="./collections.css?v=20261204"><link rel="stylesheet" href="./books-label.css?v=floral-book-label"><link rel="stylesheet" href="./notebook-cover.css?v=notebook-pages"><link rel="stylesheet" href="./page-templates.css?v=notebook-pages"><link rel="stylesheet" href="./home-collage.css?v=natural-music-cover"></head><body>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#181425"><meta name="description" content="Pocket Planet，一个收藏日常的拼贴星球：打开日记本写字，翻照片、读信、收藏日常。手记仅保存在当前浏览器。"><title>Pocket Planet · 收藏小小的日常</title><link rel="icon" type="image/svg+xml" href="./icon.svg?v=pocket-planet-20261203"><link rel="stylesheet" href="./world.css?v=pocket-planet-20261203"><link rel="stylesheet" href="./interiors.css?v=notebook-pages"><link rel="stylesheet" href="./collections.css?v=20261204"><link rel="stylesheet" href="./books-label.css?v=floral-book-label"><link rel="stylesheet" href="./notebook-cover.css?v=notebook-pages"><link rel="stylesheet" href="./page-templates.css?v=notebook-pages"><link rel="stylesheet" href="./home-collage.css?v=natural-music-cover"><link rel="stylesheet" href="./planet-feed.css"></head><body>
 <div class="preview-strip"><span>Pocket Planet / 私人小星球</span><span>日记仅保存在当前浏览器</span></div>
 <header class="world-nav"><a href="#home" class="home-link">✷ POCKET PLANET</a><nav aria-label="世界导航"><button data-open="notebook">写点什么 ↗</button><button data-open="archive">找回忆</button><a class="manage-link" href="./classic/index.html">手记与备份 ↗</a><button id="backup">存一份备份 ↓</button></nav></header>
 <main>
@@ -24,6 +24,7 @@
 <section class="home-music" aria-label="背景音乐">
   <iframe title="网易云音乐播放器" src="https://music.163.com/outchain/player?type=2&amp;id=68288&amp;auto=1&amp;height=66" width="330" height="86" allow="autoplay" style="border: 0; max-width: 100%;"></iframe>
 </section>
+<a class="capture-link" href="./capture.html">打开随手记</a><section id="published-moments" hidden></section>
 <section class="memory-land" id="memories" aria-labelledby="memory-title"><div class="memory-heading"><span>THE THINGS I DIDN'T WANT TO LOSE</span><h2 id="memory-title">日子标本室<span aria-hidden="true">✷</span></h2><p>在时间里捡到的东西，放在这里。</p></div><div class="memory-wall" id="memory-wall"></div><div class="memory-bottom"><button data-open="archive">翻找所有手记 ↗</button></div></section>
 <footer><span>THIS LITTLE WORLD IS ALWAYS UNDER CONSTRUCTION.</span><p>不是每一天都值得纪念，但每一天都属于你。</p><a href="#home">回到小星球 ↑</a><small>封面与示例摄影：Unsplash · 日记仅保存在当前浏览器，无账号或云端同步</small></footer>
 </main>
@@ -66,4 +67,4 @@
 </dialog>
 <dialog id="album" aria-labelledby="album-title"><div class="dialog-chrome"><span id="album-title">a few little moments <small>· 示例相册</small></span><button id="close-album" aria-label="收好照片">×</button></div><div class="album-pages"><figure><img src="./assets/lake.jpg" alt="湖与山的示例照片"><figcaption>有些地方，光是看着就觉得很好。</figcaption></figure><figure><img src="./assets/desk.jpg" alt="咖啡与笔记本的示例照片"><figcaption>一个没有特别安排的下午。</figcaption></figure></div><p class="album-notice">这里先用两张示例照片表现浏览感受，尚不支持上传照片。</p></dialog>
 <div id="message" class="message" role="status" hidden></div>
-<script type="module" src="./world.js?v=home-trim"></script></body></html>
+<script type="module" src="./world.js?v=home-trim"></script><script type="module" src="./planet-feed.js"></script></body></html>
